@@ -162,17 +162,43 @@ if __name__ == "__main__":
     parser.add_argument("--out-json", type=str, default=str(REPO_ROOT / "results" / "metrics" / "hardened_benchmark_results.json"))
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--eval-only", action="store_true", help="Skip training and evaluate saved checkpoints on --split.")
+    parser.add_argument("--split", type=str, default="test", choices=["val", "test"])
     args = parser.parse_args()
 
     data_dir = Path(args.data_dir)
     ckpt_dir = Path(args.checkpoints_dir)
-    results = {
-        "lenet": train_one_model("lenet", data_dir, ckpt_dir, epochs=args.epochs, batch_size=args.batch_size, lr=3e-4),
-        "resnet18": train_one_model("resnet18", data_dir, ckpt_dir, epochs=args.epochs, batch_size=args.batch_size, lr=1.5e-4),
-    }
 
-    out_path = Path(args.out_json)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nBenchmark results saved -> {out_path}", flush=True)
+    if args.eval_only:
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        use_cuda = device.type == "cuda"
+        ds = HistoricalAdDataset(root_dir=data_dir, split=args.split)
+        loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, num_workers=4, pin_memory=use_cuda)
+        criterion = nn.CrossEntropyLoss()
+        eval_results = {}
+        for name, model in [
+            ("lenet", ModifiedLeNet5(num_classes=2)),
+            ("resnet18", build_resnet18(num_classes=2, pretrained=False)),
+        ]:
+            ckpt = ckpt_dir / f"hardened_best_{name}.pt"
+            model = model.to(device)
+            model.load_state_dict(torch.load(ckpt, map_location=device, weights_only=True))
+            metrics = evaluate(model, loader, criterion, device)
+            eval_results[name] = metrics
+            print(
+                f"Eval ({args.split}) [{name.upper()}]: Acc={metrics['accuracy']*100:.2f}% | "
+                f"P={metrics['precision']*100:.2f}% | R={metrics['recall']*100:.2f}% | "
+                f"F1={metrics['f1_score']:.4f} | AUC={metrics['roc_auc']:.4f} | CM={metrics['confusion_matrix']}",
+                flush=True,
+            )
+    else:
+        results = {
+            "lenet": train_one_model("lenet", data_dir, ckpt_dir, epochs=args.epochs, batch_size=args.batch_size, lr=3e-4),
+            "resnet18": train_one_model("resnet18", data_dir, ckpt_dir, epochs=args.epochs, batch_size=args.batch_size, lr=1.5e-4),
+        }
+
+        out_path = Path(args.out_json)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=2)
+        print(f"\nBenchmark results saved -> {out_path}", flush=True)

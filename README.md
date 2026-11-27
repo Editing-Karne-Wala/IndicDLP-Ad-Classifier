@@ -14,7 +14,8 @@ All files from our rough working folders were organized into clean directories h
 | :--- | :--- | :--- |
 | `src/` | Dataset loader, models, crop miner, dataset builder, training script, scan evaluator, notebook builder | `C:\Users\shiny\Documents\IndicDLP-Live-Layout-Studio\` |
 | `checkpoints/` | Trained `hardened_best_resnet18.pt` and `hardened_best_lenet.pt` | `C:\Users\shiny\Documents\IndicDLP-Live-Layout-Studio\checkpoints\` |
-| `dataset/` | `dataset_manifest.json` (68,043 split counts) + 30 sample crops (`samples/ad`, `samples/non_ad`) | `C:\Users\shiny\Desktop\Hardened_Ad_Dataset\` (full 4 GB corpus) & `C:\Users\shiny\Desktop\Ad_Dataset\` |
+| `dataset/` | `dataset_manifest.json` (68,043 split counts), **[interns.xlsx](dataset/interns.xlsx)** (source Google Drive links), + 30 sample crops | `C:\Users\shiny\Desktop\Hardened_Ad_Dataset\`, `Ad_Dataset\`, & `Documents\interns.xlsx` |
+| `tests/` | `test_ad_classifier.py` (unit tests for `224x224` padding, sample dataset, checkpoints, feature helpers) | *(added in standalone repo)* |
 | `results/metrics/` | Benchmark JSON (`hardened_benchmark_results.json`) & real-world batch JSONs (`test1`, `test5`, `test6`) | `IndicDLP-Live-Layout-Studio\` & `Desktop\Test{1,5,6}_RealWorld_Evaluation\` |
 | `results/annotated_scans/` | Output broadsheet JPEGs with Green (Ad) and Blue/Amber (Editorial) boxes for `test1`, `test5`, `test6` | `C:\Users\shiny\Desktop\Test{1,5,6}_RealWorld_Evaluation\annotated_scans\` |
 | `notebooks/` | Pre-rendered evaluation & plotting notebook (`hardened_ad_classifier_benchmark.ipynb`) | `C:\Users\shiny\Documents\IndicDLP-Live-Layout-Studio\hardened_ad_classifier_benchmark.ipynb` |
@@ -42,10 +43,17 @@ mkdir -p weights
 curl -L -C - -o weights/md2_PT_indicdlp_FT.pt "https://zenodo.org/records/15881917/files/md2_PT_indicdlp_FT.pt?download=1"
 ```
 
+### Run Unit Tests & Evaluate Saved Checkpoints
+
+```bash
+python -m unittest tests/test_ad_classifier.py -v
+python src/train_benchmark.py --data-dir "C:\Users\shiny\Desktop\Hardened_Ad_Dataset" --eval-only --split test
+```
+
 ### Run on a Folder of Newspaper Scans (Uses Existing Checkpoints)
 
 ```bash
-python src/evaluate_scans.py --input-dir "path/to/scans" --output-dir "results/annotated_scans/custom"
+python src/evaluate_scans.py --input-dir "path/to/scans" --output-dir "results/advertisement_scans/custom"
 ```
 
 ### Full Reproduction (Mining -> Dataset -> Training -> Notebook)

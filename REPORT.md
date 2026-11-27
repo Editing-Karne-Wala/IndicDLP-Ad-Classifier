@@ -1,8 +1,8 @@
-# Task 2.C: Historical Newspaper Ad Classifier & Benchmark Report
+# Historical Newspaper Ad Classifier & Benchmark Report
 
 Project: IndicDLP (Jugantar 1946 Archive)  
 Institution: IDEAS-TIH, ISI Kolkata / DST  
-Supervision: Dr. Sujoy Kumar Biswas, Dr. Ritam Ghosh, Prof. Dipti Prasad Mukherjee  
+Supervision: Dr. Sujoy Kumar Biswas  
 Checkpoint: `checkpoints/hardened_best_resnet18.pt`  
 Notebook: `notebooks/hardened_ad_classifier_benchmark.ipynb`  
 Branch: `release/pipeline-and-benchmark`
@@ -24,11 +24,39 @@ Merging those with the initial 8,236-crop dataset and splitting 80/10/10 with ra
 - `val/`: 6,803 crops (3,040 `ad`, 3,763 `non_ad`)
 - `test/`: 6,806 crops (3,041 `ad`, 3,765 `non_ad`)
 
-Full split counts are recorded in `dataset/dataset_manifest.json`, and 30 representative crops (15 `ad`, 15 `non_ad` hard negatives) are included under `dataset/samples/`.
+Full split counts are recorded in [dataset/dataset_manifest.json](dataset/dataset_manifest.json), and 30 representative crops (15 `ad`, 15 `non_ad` hard negatives) are included under `dataset/samples/`.
+
+### Source of the 800-Scan Newspaper Archive (`interns.xlsx`)
+
+The raw 1946 Jugantar broadsheet scans behind all ad and non-ad crops came from the Google Sheets distribution list forwarded on Discord by Dr. Ritam Ghosh. A downloadable copy of that original sheet is stored directly in this repository at **[dataset/interns.xlsx](dataset/interns.xlsx)**:
+
+| Batch Archive | Date Span (Excel Serial) | Original Google Drive Link (from `dataset/interns.xlsx`) |
+| :--- | :---: | :--- |
+| `batch_01.zip` | 16803 – 16816 | https://drive.google.com/file/d/1EkpXxh-sOk3likaH73axtMJNPoFrg6Ah/view?usp=drive_link |
+| `batch_02.zip` | 16816 – 16829 | https://drive.google.com/file/d/1vpuU0KN0zbkPw8_r96bt7WhCXKleTzYN/view?usp=sharing |
+| `batch_03.zip` | 16830 – 16844 | https://drive.google.com/file/d/1TmeUrTtSsHOstzBPugKvYuXs7iBcDXS7/view?usp=drive_link |
+| `batch_04.zip` | 16844 – 16858 | https://drive.google.com/file/d/1lmIYKhyrevCRpHqifrvC0RmJK6-Rc4Tg/view?usp=sharing |
+| `batch_05.zip` | 16859 – 16872 | https://drive.google.com/file/d/1BflCfYTvF5t_q1jst6h7FlHVxbkGYnxp/view?usp=sharing |
+| `batch_06.zip` | 16872 – 16887 | https://drive.google.com/file/d/1gOtKQ0HyYulaSDzFqVSYXPBMXc9zsNCA/view?usp=sharing |
+| `batch_07.zip` | 16888 – 16902 | https://drive.google.com/file/d/12rQoNbYFPgtDUJ26SH5L-3WiHleKnduN/view?usp=sharing |
+| `batch_08.zip` | 16902 – 16917 | https://drive.google.com/file/d/1B7MYUybrZiPgh11Z1v7hLRNSFTzxF-p7/view?usp=sharing |
+
+*(In our extraction, `batch_01` was split into `test_1`–`test_10` of 10 pages each = 100 scans, while `batch_02`–`batch_08` were mined as 100-page batches `batch_2`–`batch_8` = 700 scans.)*
 
 ---
 
-## 2. Original Working Directories vs. Clean Repository Structure
+## 2. Handling Arbitrary Bounding Box Sizes (`224 x 224` Letterbox Padding)
+
+Historical newspaper cutouts vary drastically in dimensions—ranging from wide multi-column display banners (`~900 x 250 px`) to tiny classified boxes (`~220 x 75 px`) and tall skinny single columns (`~220 x 700 px`).
+
+Naive resizing directly to `224 x 224` warps aspect ratios and squeezes Bengali character strokes horizontally. Instead, `AspectRatioPad` in `src/ad_dataset.py` enforces **aspect-ratio-preserving letterbox padding to `224 x 224`** (standard ResNet-18 spatial resolution):
+1. Scale each RGB crop with `Image.thumbnail((224, 224), BICUBIC)` so its longer edge is `224 px` while preserving its exact `W/H` ratio.
+2. Pad symmetrically on all sides (`fill=255`) to form a uniform `224 x 224 x 3` tensor before ImageNet mean/std normalization (note: keeping `fill=255` identical across `train`, `val`, `test`, and inference ensures exact consistency with the saved checkpoints).
+3. Combine with light print-scan training augmentations (`RandomHorizontalFlip`, `RandomRotation(-3, 3)` filled with `255`, and subtle `ColorJitter`).
+
+---
+
+## 3. Original Working Directories vs. Clean Repository Structure
 
 While running experiments, raw files were scattered across Desktop, Downloads, and the main studio repo. In this standalone Git repository (`IndicDLP-Ad-Classifier`), everything related to the Ad Classifier has been grouped cleanly:
 
@@ -43,7 +71,8 @@ While running experiments, raw files were scattered across Desktop, Downloads, a
 | `src/evaluate_scans.py` | `IndicDLP-Live-Layout-Studio\evaluate_precision_ad_detector.py` | Real-world broadsheet evaluator |
 | `src/build_notebook.py` | `IndicDLP-Live-Layout-Studio\build_hardened_notebook.py` | Notebook generator |
 | `checkpoints/` | `IndicDLP-Live-Layout-Studio\checkpoints\` | `hardened_best_lenet.pt`, `hardened_best_resnet18.pt` |
-| `dataset/` | `Desktop\Hardened_Ad_Dataset\` & `Desktop\Ad_Dataset\` | Manifest + sample crops (`4.0 GB` full corpus stays external) |
+| `dataset/` | `Desktop\Hardened_Ad_Dataset\` & `Desktop\Ad_Dataset\` | Manifest, 30 sample crops, & **[interns.xlsx](dataset/interns.xlsx)** source sheet |
+| `tests/` | *(added in standalone repo)* | Unit & smoke tests verifying padding, checkpoints, and feature helpers |
 | `results/metrics/` | `Desktop\Test{1,5,6}_RealWorld_Evaluation\` & `IndicDLP-Live-Layout-Studio\` | JSON metrics for test split and real-world batches |
 | `results/annotated_scans/` | `Desktop\Test{1,5,6}_RealWorld_Evaluation\annotated_scans\` | Visual output JPEGs for `test1`, `test5`, `test6` |
 | `notebooks/` | `IndicDLP-Live-Layout-Studio\hardened_ad_classifier_benchmark.ipynb` | Executed notebook with all charts |
@@ -52,9 +81,9 @@ While running experiments, raw files were scattered across Desktop, Downloads, a
 
 ---
 
-## 3. Validation Tuning & Held-Out Test Set Benchmark
+## 4. Validation Hyperparameter Tuning & Held-Out Test Set Evaluation
 
-Hyperparameters were tuned on the `6,803`-crop `val/` split (`batch_size=64`, `4` epochs, PyTorch FP16 on an NVIDIA RTX 2050):
+All hyperparameters and decision thresholds were set and locked strictly using the **`6,803`-crop `val/` evaluation split** (never tuned on test data), and only then evaluated once on the held-out **`6,806`-crop `test/` split**:
 - Optimizer & Schedule: `AdamW` (`weight_decay=1e-4`) with `CosineAnnealingLR(T_max=4)`, `lr=1.5e-4` for ResNet-18 and `3e-4` for LeNet-5.
 - Class Weighting: `CrossEntropyLoss` weighted by `w_ad = 30110 / 24324 = 1.238`, `w_non_ad = 1.0`.
 - Checkpoint Selection: Saved best weights by highest validation F1 (`ResNet-18` peaked at Epoch 3 with `val_acc = 85.93%`, `val_f1 = 0.8505`).
@@ -79,7 +108,7 @@ Accuracy is lower than the initial 98% easy benchmark because this test split is
 
 ---
 
-## 4. Real-World Broadsheet Validation (`test1`, `test5`, `test6`)
+## 5. Real-World Broadsheet Validation (`test1`, `test5`, `test6`)
 
 When we first ran ResNet-18 straight on full pages, it still flagged front-page mastheads, headlines, datelines, and leader portraits as ads because a cropped CNN has no idea where a box sits on the page or what YOLO class it came from.
 
@@ -105,7 +134,20 @@ What we saw inspecting the annotated pages (`results/annotated_scans/`):
 
 ---
 
-## 5. How to Reproduce These Results Step-by-Step
+## 6. How to Reproduce & Test These Results Step-by-Step
+
+### Step 0: Run Automated Code & Evaluation Smoke Tests
+Verify `224 x 224` padding, sample dataset loading, checkpoint evaluation, and OpenCV feature extraction directly from this repo:
+
+```bash
+python -m unittest tests/test_ad_classifier.py -v
+```
+
+And to re-evaluate the saved checkpoints directly on the held-out `test` (or `val`) split of `Hardened_Ad_Dataset` without retraining:
+
+```bash
+python src/train_benchmark.py --data-dir "C:\Users\shiny\Desktop\Hardened_Ad_Dataset" --eval-only --split test
+```
 
 ### Step 1: Environment Setup & Weights
 Install PyTorch (with CUDA if available) and dependencies from the repo root:
@@ -155,11 +197,11 @@ python src/evaluate_scans.py --input-dir "C:\Users\shiny\Downloads\Newspaper_Sca
 
 ---
 
-## 6. References
+## 7. References
 
 - He et al. (2016), Deep Residual Learning for Image Recognition (ResNet-18): https://arxiv.org/abs/1512.03385
 - LeCun et al. (1998), Gradient-Based Learning Applied to Document Recognition (LeNet-5): http://vision.stanford.edu/cs598g_spring07/papers/Lecun98.pdf
 - IndicDLP (AI4Bharat / IDEAS-TIH ISI Kolkata, 2025): https://indicdlp.github.io/ and https://huggingface.co/datasets/ai4bharat/indicdlp
 - DocLayout-YOLO (OpenDataLab, 2024): https://github.com/opendatalab/DocLayout-YOLO
 - Weighted Boxes Fusion (Solovyev et al., 2021): https://github.com/ZFTurbo/Weighted-Boxes-Fusion
-- Primary archive: Jugantar (1946) broadsheet newspaper scans
+- Primary archive & batch allocation sheet: **[dataset/interns.xlsx](dataset/interns.xlsx)** (Jugantar 1946 broadsheet scans, forwarded by Dr. Ritam Ghosh via Discord)
