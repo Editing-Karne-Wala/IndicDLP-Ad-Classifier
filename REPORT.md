@@ -1,11 +1,19 @@
-# Historical Newspaper Ad Classifier & Benchmark Report
+# Detection of Advertisements in Historical Bengali Newspapers
 
-Project: IndicDLP (Jugantar 1946 Archive)  
-Institution: IDEAS-TIH, ISI Kolkata / DST  
-Supervision: Dr. Sujoy Kumar Biswas  
-Checkpoint: `checkpoints/hardened_best_resnet18.pt`  
-Notebook: `notebooks/hardened_ad_classifier_benchmark.ipynb`  
-Branch: `release/pipeline-and-benchmark`
+**Project:** IndicDLP (Jugantar 1946 Broadsheet Archive)  
+**Institution:** IDEAS-TIH, ISI Kolkata / DST  
+**Supervision:** Dr. Sujoy Kumar Biswas, Dr. Ritam Ghosh, Prof. Dipti Prasad Mukherjee  
+**Checkpoint:** `checkpoints/hardened_best_resnet18.pt`  
+**Notebook:** `notebooks/hardened_ad_classifier_benchmark.ipynb`  
+
+---
+
+### Abstract
+Digitizing historical Indian newspapers requires accurate separation of editorial content from commercial advertisements prior to Optical Character Recognition (OCR). In practice, degraded print scans from archival broadsheets—characterized by faded ink, bleed-through, broken borders, and dense multi-column layouts—significantly increase OCR latency and error rates, while causing generic layout detectors to output thousands of advertisement regions alongside news articles. During our 100-page Bengali annotation pass on the 1946 *Jugantar* archive (`IndicDLP`), 2,508 out of 8,258 automatically detected regions (30.4%) were advertisements that had to be manually pruned in Label Studio before yielding 5,750 clean editorial boxes (5,707 Bengali transcriptions), demonstrating the need for automated pre-OCR ad filtering.
+
+To address this, we present an end-to-end advertisement detection benchmark built over 800 *Jugantar* (1946) broadsheet scans. To eliminate false alarms on bordered editorial bulletins and narrow single-column stories that previously degraded full-page inference, we mined hard negatives across 700 unseen scans to construct a stratified 68,043-crop dataset (`Hardened_Ad_Dataset`: 54,434 train, 6,803 validation, 6,806 test). Bounding boxes of varying aspect ratios are standardized using bicubic 224 x 224 aspect-ratio-preserving letterbox padding to prevent distortion of Bengali character strokes. Tuning all hyperparameters and class-aware thresholds strictly on the validation set, ResNet-18 achieves 85.01% accuracy, 0.8395 F1-score, and 0.9334 ROC-AUC on the held-out test split—reducing editorial false positives by 27.1% compared to a Modified LeNet-5 baseline (82.41% accuracy, 0.8203 F1). Combined with structural layout gating (masthead shielding, editorial label exclusion, and caption pairing) in full-page inference across 30 real-world broadsheets, the pipeline isolates 367 advertisements while protecting 2,247 editorial regions at ~4.85 seconds per page, directly reducing downstream OCR overhead and manual cleanup.
+
+**Keywords:** Historical Document Analysis, Advertisement Detection, Document Layout Analysis, Bengali OCR, Hard Negative Mining, LeNet-5, ResNet-18
 
 ---
 
