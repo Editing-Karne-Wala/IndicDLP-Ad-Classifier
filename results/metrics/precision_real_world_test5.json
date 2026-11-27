@@ -1,0 +1,1927 @@
+{
+  "dataset": "test_5",
+  "total_pages": 10,
+  "execution_time_sec": 46.0,
+  "total_ads_verified": 113,
+  "total_news_protected": 764,
+  "pages": [
+    {
+      "page_index": 1,
+      "filename": "1946-01-03_page_006.jpg",
+      "total_regions": 80,
+      "verified_ads": 8,
+      "protected_news": 72,
+      "editorial_shielded": 29,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-03_page_006.jpg",
+      "ads": [
+        {
+          "box": [
+            1231,
+            262,
+            1613,
+            660
+          ],
+          "bw": 382,
+          "bh": 398,
+          "yolo_label": "advertisement",
+          "gamma": 0.9923570733247389,
+          "typo_density": 0.16742745139198986,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9672
+        },
+        {
+          "box": [
+            1212,
+            683,
+            1637,
+            971
+          ],
+          "bw": 425,
+          "bh": 288,
+          "yolo_label": "advertisement",
+          "gamma": 0.9985437091503268,
+          "typo_density": 0.1603022875803897,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9971
+        },
+        {
+          "box": [
+            45,
+            854,
+            270,
+            1176
+          ],
+          "bw": 225,
+          "bh": 322,
+          "yolo_label": "advertisement",
+          "gamma": 0.9950069013112491,
+          "typo_density": 0.07675638371184602,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.998
+        },
+        {
+          "box": [
+            47,
+            1960,
+            261,
+            2263
+          ],
+          "bw": 214,
+          "bh": 303,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.08115110576353056,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9999
+        },
+        {
+          "box": [
+            1207,
+            998,
+            1641,
+            1395
+          ],
+          "bw": 434,
+          "bh": 397,
+          "yolo_label": "advertisement",
+          "gamma": 0.9874592276172678,
+          "typo_density": 0.12249706903085063,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9811
+        },
+        {
+          "box": [
+            1191,
+            1415,
+            1670,
+            2208
+          ],
+          "bw": 479,
+          "bh": 793,
+          "yolo_label": "advertisement",
+          "gamma": 0.9888678862805288,
+          "typo_density": 0.14395796202117178,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8695
+        },
+        {
+          "box": [
+            46,
+            638,
+            271,
+            848
+          ],
+          "bw": 225,
+          "bh": 210,
+          "yolo_label": "advertisement",
+          "gamma": 0.9976190476190476,
+          "typo_density": 0.20573544973109553,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9978
+        },
+        {
+          "box": [
+            37,
+            1193,
+            266,
+            1932
+          ],
+          "bw": 229,
+          "bh": 739,
+          "yolo_label": "advertisement",
+          "gamma": 0.9890977421394426,
+          "typo_density": 0.06697945411853042,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.957
+        }
+      ]
+    },
+    {
+      "page_index": 2,
+      "filename": "1946-01-04_page_005.jpg",
+      "total_regions": 106,
+      "verified_ads": 40,
+      "protected_news": 66,
+      "editorial_shielded": 31,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-04_page_005.jpg",
+      "ads": [
+        {
+          "box": [
+            962,
+            962,
+            1184,
+            1364
+          ],
+          "bw": 222,
+          "bh": 402,
+          "yolo_label": "paragraph",
+          "gamma": 0.9982519833266101,
+          "typo_density": 0.22252476356704626,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9931
+        },
+        {
+          "box": [
+            732,
+            2081,
+            961,
+            2287
+          ],
+          "bw": 229,
+          "bh": 206,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.18342731165083676,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9995
+        },
+        {
+          "box": [
+            1427,
+            1847,
+            1648,
+            1960
+          ],
+          "bw": 221,
+          "bh": 113,
+          "yolo_label": "advertisement",
+          "gamma": 0.997787610619469,
+          "typo_density": 0.08997717534577435,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9639
+        },
+        {
+          "box": [
+            728,
+            1082,
+            956,
+            1294
+          ],
+          "bw": 228,
+          "bh": 212,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.17587305527607014,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9978
+        },
+        {
+          "box": [
+            726,
+            1298,
+            955,
+            1500
+          ],
+          "bw": 229,
+          "bh": 202,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1549569804108488,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9966
+        },
+        {
+          "box": [
+            726,
+            1505,
+            955,
+            1614
+          ],
+          "bw": 229,
+          "bh": 109,
+          "yolo_label": "advertisement",
+          "gamma": 0.9989082969432315,
+          "typo_density": 0.10652618083784599,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9768
+        },
+        {
+          "box": [
+            964,
+            2178,
+            1190,
+            2288
+          ],
+          "bw": 226,
+          "bh": 110,
+          "yolo_label": "advertisement",
+          "gamma": 0.997787610619469,
+          "typo_density": 0.13395012067039622,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7688
+        },
+        {
+          "box": [
+            34,
+            688,
+            259,
+            893
+          ],
+          "bw": 225,
+          "bh": 205,
+          "yolo_label": "advertisement",
+          "gamma": 0.9963414634146341,
+          "typo_density": 0.08195121951041841,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9985
+        },
+        {
+          "box": [
+            499,
+            1675,
+            727,
+            2290
+          ],
+          "bw": 228,
+          "bh": 615,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.236556839250916,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9996
+        },
+        {
+          "box": [
+            29,
+            147,
+            260,
+            350
+          ],
+          "bw": 231,
+          "bh": 203,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.15172840295669443,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8566
+        },
+        {
+          "box": [
+            30,
+            365,
+            259,
+            643
+          ],
+          "bw": 229,
+          "bh": 278,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1658132009650056,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9994
+        },
+        {
+          "box": [
+            499,
+            1500,
+            722,
+            1669
+          ],
+          "bw": 223,
+          "bh": 169,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.15151113115526543,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.996
+        },
+        {
+          "box": [
+            24,
+            912,
+            262,
+            1275
+          ],
+          "bw": 238,
+          "bh": 363,
+          "yolo_label": "advertisement",
+          "gamma": 0.9965564738292011,
+          "typo_density": 0.058800379655314025,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9999
+        },
+        {
+          "box": [
+            265,
+            1453,
+            494,
+            1677
+          ],
+          "bw": 229,
+          "bh": 224,
+          "yolo_label": "advertisement",
+          "gamma": 0.9989082969432315,
+          "typo_density": 0.060511540859706184,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9951
+        },
+        {
+          "box": [
+            729,
+            1622,
+            961,
+            2077
+          ],
+          "bw": 232,
+          "bh": 455,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.18918150814523324,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9998
+        },
+        {
+          "box": [
+            729,
+            302,
+            953,
+            410
+          ],
+          "bw": 224,
+          "bh": 108,
+          "yolo_label": "advertisement",
+          "gamma": 0.9976851851851851,
+          "typo_density": 0.1384341931159708,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7277
+        },
+        {
+          "box": [
+            1428,
+            1973,
+            1645,
+            2128
+          ],
+          "bw": 217,
+          "bh": 155,
+          "yolo_label": "advertisement",
+          "gamma": 0.9988479262672811,
+          "typo_density": 0.14927902482089256,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7848
+        },
+        {
+          "box": [
+            268,
+            1683,
+            495,
+            2292
+          ],
+          "bw": 227,
+          "bh": 609,
+          "yolo_label": "advertisement",
+          "gamma": 0.9979474548440066,
+          "typo_density": 0.04598424513323651,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9999
+        },
+        {
+          "box": [
+            497,
+            140,
+            722,
+            442
+          ],
+          "bw": 225,
+          "bh": 302,
+          "yolo_label": "advertisement",
+          "gamma": 0.9966666666666667,
+          "typo_density": 0.18713760117458225,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.4483
+        },
+        {
+          "box": [
+            727,
+            481,
+            953,
+            608
+          ],
+          "bw": 226,
+          "bh": 127,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1625670684913049,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9253
+        },
+        {
+          "box": [
+            263,
+            139,
+            492,
+            269
+          ],
+          "bw": 229,
+          "bh": 130,
+          "yolo_label": "advertisement",
+          "gamma": 0.9978165938864629,
+          "typo_density": 0.1535438360714295,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.4536
+        },
+        {
+          "box": [
+            263,
+            391,
+            491,
+            509
+          ],
+          "bw": 228,
+          "bh": 118,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1450713648474178,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9176
+        },
+        {
+          "box": [
+            35,
+            1287,
+            258,
+            1430
+          ],
+          "bw": 223,
+          "bh": 143,
+          "yolo_label": "advertisement",
+          "gamma": 0.9960095957853805,
+          "typo_density": 0.18322932672133874,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8963
+        },
+        {
+          "box": [
+            265,
+            1320,
+            491,
+            1454
+          ],
+          "bw": 226,
+          "bh": 134,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.19171839914833844,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9745
+        },
+        {
+          "box": [
+            263,
+            274,
+            491,
+            389
+          ],
+          "bw": 228,
+          "bh": 115,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1741800152488871,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9626
+        },
+        {
+          "box": [
+            1424,
+            2126,
+            1650,
+            2294
+          ],
+          "bw": 226,
+          "bh": 168,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.18062579013430716,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9743
+        },
+        {
+          "box": [
+            263,
+            514,
+            488,
+            795
+          ],
+          "bw": 225,
+          "bh": 281,
+          "yolo_label": "advertisement",
+          "gamma": 0.9988888888888889,
+          "typo_density": 0.15633056543841312,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9781
+        },
+        {
+          "box": [
+            495,
+            952,
+            722,
+            1040
+          ],
+          "bw": 227,
+          "bh": 88,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.16639967960720867,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9179
+        },
+        {
+          "box": [
+            271,
+            1125,
+            486,
+            1310
+          ],
+          "bw": 215,
+          "bh": 185,
+          "yolo_label": "advertisement",
+          "gamma": 0.9976744186046511,
+          "typo_density": 0.320251414196851,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9943
+        },
+        {
+          "box": [
+            41,
+            1440,
+            259,
+            2291
+          ],
+          "bw": 218,
+          "bh": 851,
+          "yolo_label": "advertisement",
+          "gamma": 0.9976498237367802,
+          "typo_density": 0.03918218178268857,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9199
+        },
+        {
+          "box": [
+            504,
+            1217,
+            719,
+            1496
+          ],
+          "bw": 215,
+          "bh": 279,
+          "yolo_label": "advertisement",
+          "gamma": 0.9982078853046594,
+          "typo_density": 0.07825289655616816,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9997
+        },
+        {
+          "box": [
+            28,
+            628,
+            257,
+            680
+          ],
+          "bw": 229,
+          "bh": 52,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.07893852871355907,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.6069
+        },
+        {
+          "box": [
+            1422,
+            1436,
+            1653,
+            1835
+          ],
+          "bw": 231,
+          "bh": 399,
+          "yolo_label": "advertisement",
+          "gamma": 0.9993734335839599,
+          "typo_density": 0.29123674988020665,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9898
+        },
+        {
+          "box": [
+            493,
+            1042,
+            723,
+            1220
+          ],
+          "bw": 230,
+          "bh": 178,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1663898387844067,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9975
+        },
+        {
+          "box": [
+            727,
+            659,
+            955,
+            1079
+          ],
+          "bw": 228,
+          "bh": 420,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.06700083542118838,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9924
+        },
+        {
+          "box": [
+            729,
+            409,
+            952,
+            475
+          ],
+          "bw": 223,
+          "bh": 66,
+          "yolo_label": "advertisement",
+          "gamma": 0.9988789237668161,
+          "typo_density": 0.12861801874380907,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8063
+        },
+        {
+          "box": [
+            32,
+            915,
+            258,
+            988
+          ],
+          "bw": 226,
+          "bh": 73,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.15159413261294738,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.5564
+        },
+        {
+          "box": [
+            725,
+            141,
+            954,
+            296
+          ],
+          "bw": 229,
+          "bh": 155,
+          "yolo_label": "advertisement",
+          "gamma": 0.9989082969432315,
+          "typo_density": 0.23707564445028664,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7946
+        },
+        {
+          "box": [
+            264,
+            800,
+            487,
+            1308
+          ],
+          "bw": 223,
+          "bh": 508,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.21990748914039135,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9996
+        },
+        {
+          "box": [
+            964,
+            2017,
+            1191,
+            2170
+          ],
+          "bw": 227,
+          "bh": 153,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1521695315380447,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7765
+        }
+      ]
+    },
+    {
+      "page_index": 3,
+      "filename": "1946-01-04_page_006.jpg",
+      "total_regions": 64,
+      "verified_ads": 12,
+      "protected_news": 52,
+      "editorial_shielded": 25,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-04_page_006.jpg",
+      "ads": [
+        {
+          "box": [
+            511,
+            1883,
+            730,
+            2285
+          ],
+          "bw": 219,
+          "bh": 402,
+          "yolo_label": "paragraph",
+          "gamma": 0.9099366182784706,
+          "typo_density": 0.20862582066597804,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9933
+        },
+        {
+          "box": [
+            281,
+            1863,
+            502,
+            2268
+          ],
+          "bw": 221,
+          "bh": 405,
+          "yolo_label": "paragraph",
+          "gamma": 0.9858080554158986,
+          "typo_density": 0.20243561811963093,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9916
+        },
+        {
+          "box": [
+            50,
+            1862,
+            273,
+            2283
+          ],
+          "bw": 223,
+          "bh": 421,
+          "yolo_label": "paragraph",
+          "gamma": 0.9817964913775657,
+          "typo_density": 0.2648402799200618,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9822
+        },
+        {
+          "box": [
+            524,
+            276,
+            743,
+            706
+          ],
+          "bw": 219,
+          "bh": 430,
+          "yolo_label": "paragraph",
+          "gamma": 0.974758415631305,
+          "typo_density": 0.19906551980249482,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9937
+        },
+        {
+          "box": [
+            520,
+            721,
+            739,
+            1093
+          ],
+          "bw": 219,
+          "bh": 372,
+          "yolo_label": "paragraph",
+          "gamma": 0.9661492856090734,
+          "typo_density": 0.2263465409703645,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.991
+        },
+        {
+          "box": [
+            742,
+            1683,
+            963,
+            2102
+          ],
+          "bw": 221,
+          "bh": 419,
+          "yolo_label": "paragraph",
+          "gamma": 0.9581204980615341,
+          "typo_density": 0.20671929502255187,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9963
+        },
+        {
+          "box": [
+            972,
+            1690,
+            1192,
+            2123
+          ],
+          "bw": 220,
+          "bh": 433,
+          "yolo_label": "paragraph",
+          "gamma": 0.9828810623556582,
+          "typo_density": 0.21767793407287764,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.992
+        },
+        {
+          "box": [
+            1238,
+            781,
+            1646,
+            1187
+          ],
+          "bw": 408,
+          "bh": 406,
+          "yolo_label": "advertisement",
+          "gamma": 0.9938453829807785,
+          "typo_density": 0.04153385492102812,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9783
+        },
+        {
+          "box": [
+            1231,
+            469,
+            1649,
+            772
+          ],
+          "bw": 418,
+          "bh": 303,
+          "yolo_label": "advertisement",
+          "gamma": 0.9933993399339934,
+          "typo_density": 0.199251504096205,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.849
+        },
+        {
+          "box": [
+            1221,
+            1203,
+            1649,
+            1604
+          ],
+          "bw": 428,
+          "bh": 401,
+          "yolo_label": "advertisement",
+          "gamma": 0.995635910224439,
+          "typo_density": 0.04514414897309795,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9945
+        },
+        {
+          "box": [
+            1222,
+            150,
+            1657,
+            462
+          ],
+          "bw": 435,
+          "bh": 312,
+          "yolo_label": "advertisement",
+          "gamma": 0.9942694518125552,
+          "typo_density": 0.22794724432487512,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9847
+        },
+        {
+          "box": [
+            1225,
+            356,
+            1659,
+            462
+          ],
+          "bw": 434,
+          "bh": 106,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.04288757499254657,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7317
+        }
+      ]
+    },
+    {
+      "page_index": 4,
+      "filename": "1946-01-05_page_004.jpg",
+      "total_regions": 127,
+      "verified_ads": 18,
+      "protected_news": 108,
+      "editorial_shielded": 39,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-05_page_004.jpg",
+      "ads": [
+        {
+          "box": [
+            1207,
+            1889,
+            1649,
+            2284
+          ],
+          "bw": 442,
+          "bh": 395,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.13843289993620234,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9997
+        },
+        {
+          "box": [
+            1208,
+            1466,
+            1651,
+            1869
+          ],
+          "bw": 443,
+          "bh": 403,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.09022623775358499,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9959
+        },
+        {
+          "box": [
+            736,
+            2012,
+            959,
+            2085
+          ],
+          "bw": 223,
+          "bh": 73,
+          "yolo_label": "paragraph",
+          "gamma": 0.9932735426008968,
+          "typo_density": 0.16229498125423583,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9088
+        },
+        {
+          "box": [
+            44,
+            1795,
+            264,
+            2103
+          ],
+          "bw": 220,
+          "bh": 308,
+          "yolo_label": "advertisement",
+          "gamma": 0.9977272727272728,
+          "typo_density": 0.08035714285595695,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.997
+        },
+        {
+          "box": [
+            47,
+            2119,
+            264,
+            2277
+          ],
+          "bw": 217,
+          "bh": 158,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.00664994458360118,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.952
+        },
+        {
+          "box": [
+            1212,
+            1243,
+            1646,
+            1451
+          ],
+          "bw": 434,
+          "bh": 208,
+          "yolo_label": "advertisement",
+          "gamma": 0.9982220400567174,
+          "typo_density": 0.09309641970829166,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8931
+        },
+        {
+          "box": [
+            40,
+            553,
+            269,
+            674
+          ],
+          "bw": 229,
+          "bh": 121,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.26933487313618915,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.988
+        },
+        {
+          "box": [
+            50,
+            1064,
+            258,
+            1176
+          ],
+          "bw": 208,
+          "bh": 112,
+          "yolo_label": "advertisement",
+          "gamma": 0.9977678571428572,
+          "typo_density": 0.004764766483311952,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9636
+        },
+        {
+          "box": [
+            46,
+            1414,
+            264,
+            1633
+          ],
+          "bw": 218,
+          "bh": 219,
+          "yolo_label": "advertisement",
+          "gamma": 0.9988584474885844,
+          "typo_density": 0.21685308532912628,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9395
+        },
+        {
+          "box": [
+            48,
+            426,
+            266,
+            544
+          ],
+          "bw": 218,
+          "bh": 118,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1799875602480179,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9266
+        },
+        {
+          "box": [
+            1208,
+            1013,
+            1644,
+            1231
+          ],
+          "bw": 436,
+          "bh": 218,
+          "yolo_label": "advertisement",
+          "gamma": 0.9971330275229358,
+          "typo_density": 0.06856535645075577,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9903
+        },
+        {
+          "box": [
+            46,
+            1414,
+            264,
+            1633
+          ],
+          "bw": 218,
+          "bh": 219,
+          "yolo_label": "paragraph",
+          "gamma": 0.9988584474885844,
+          "typo_density": 0.21685308532912628,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9395
+        },
+        {
+          "box": [
+            46,
+            932,
+            266,
+            1055
+          ],
+          "bw": 220,
+          "bh": 123,
+          "yolo_label": "advertisement",
+          "gamma": 0.9979674796747967,
+          "typo_density": 0.18872875091689842,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7187
+        },
+        {
+          "box": [
+            39,
+            805,
+            266,
+            926
+          ],
+          "bw": 227,
+          "bh": 121,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.12746204535888658,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7287
+        },
+        {
+          "box": [
+            44,
+            682,
+            265,
+            798
+          ],
+          "bw": 221,
+          "bh": 116,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.08796224059572623,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9263
+        },
+        {
+          "box": [
+            45,
+            1654,
+            267,
+            1785
+          ],
+          "bw": 222,
+          "bh": 131,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.3070284024376924,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9726
+        },
+        {
+          "box": [
+            1200,
+            153,
+            1678,
+            2323
+          ],
+          "bw": 478,
+          "bh": 2170,
+          "yolo_label": "advertisement",
+          "gamma": 0.9974562790428629,
+          "typo_density": 0.12513352486346227,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.7456
+        },
+        {
+          "box": [
+            1218,
+            789,
+            1620,
+            1000
+          ],
+          "bw": 402,
+          "bh": 211,
+          "yolo_label": "advertisement",
+          "gamma": 0.9928909952606635,
+          "typo_density": 0.18624885053186382,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9496
+        }
+      ]
+    },
+    {
+      "page_index": 5,
+      "filename": "1946-01-09_page_004.jpg",
+      "total_regions": 76,
+      "verified_ads": 10,
+      "protected_news": 66,
+      "editorial_shielded": 26,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-09_page_004.jpg",
+      "ads": [
+        {
+          "box": [
+            1230,
+            134,
+            1647,
+            692
+          ],
+          "bw": 417,
+          "bh": 558,
+          "yolo_label": "advertisement",
+          "gamma": 0.9983529305587788,
+          "typo_density": 0.07876709385146176,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8941
+        },
+        {
+          "box": [
+            1028,
+            726,
+            1643,
+            1441
+          ],
+          "bw": 615,
+          "bh": 715,
+          "yolo_label": "advertisement",
+          "gamma": 0.9974387401216669,
+          "typo_density": 0.21140030700958234,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9989
+        },
+        {
+          "box": [
+            83,
+            1531,
+            518,
+            1734
+          ],
+          "bw": 435,
+          "bh": 203,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.10761565030170868,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9972
+        },
+        {
+          "box": [
+            80,
+            1761,
+            519,
+            1915
+          ],
+          "bw": 439,
+          "bh": 154,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.15455728781240488,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9982
+        },
+        {
+          "box": [
+            1033,
+            1468,
+            1634,
+            2272
+          ],
+          "bw": 601,
+          "bh": 804,
+          "yolo_label": "advertisement",
+          "gamma": 0.9963695457819057,
+          "typo_density": 0.1081385915677268,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9998
+        },
+        {
+          "box": [
+            74,
+            891,
+            295,
+            1004
+          ],
+          "bw": 221,
+          "bh": 113,
+          "yolo_label": "advertisement",
+          "gamma": 0.9899691667000361,
+          "typo_density": 0.08821527249076141,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9143
+        },
+        {
+          "box": [
+            88,
+            1247,
+            514,
+            1510
+          ],
+          "bw": 426,
+          "bh": 263,
+          "yolo_label": "advertisement",
+          "gamma": 0.9975120048554955,
+          "typo_density": 0.07604562737574712,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9993
+        },
+        {
+          "box": [
+            83,
+            1933,
+            519,
+            2139
+          ],
+          "bw": 436,
+          "bh": 206,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.12318517858596259,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9973
+        },
+        {
+          "box": [
+            82,
+            1024,
+            488,
+            1237
+          ],
+          "bw": 406,
+          "bh": 213,
+          "yolo_label": "advertisement",
+          "gamma": 0.9905525104650894,
+          "typo_density": 0.03553504937630918,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9696
+        },
+        {
+          "box": [
+            83,
+            2150,
+            526,
+            2275
+          ],
+          "bw": 443,
+          "bh": 125,
+          "yolo_label": "advertisement",
+          "gamma": 0.996,
+          "typo_density": 0.09782392776347044,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.8463
+        }
+      ]
+    },
+    {
+      "page_index": 6,
+      "filename": "1946-01-10_page_001.jpg",
+      "total_regions": 68,
+      "verified_ads": 4,
+      "protected_news": 64,
+      "editorial_shielded": 38,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-10_page_001.jpg",
+      "ads": [
+        {
+          "box": [
+            53,
+            1478,
+            492,
+            1875
+          ],
+          "bw": 439,
+          "bh": 397,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.126833942495098,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9997
+        },
+        {
+          "box": [
+            57,
+            1893,
+            490,
+            2295
+          ],
+          "bw": 433,
+          "bh": 402,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.16423655394985673,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9995
+        },
+        {
+          "box": [
+            48,
+            946,
+            270,
+            1352
+          ],
+          "bw": 222,
+          "bh": 406,
+          "yolo_label": "paragraph",
+          "gamma": 0.9915013535703191,
+          "typo_density": 0.1909754582147187,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9616
+        },
+        {
+          "box": [
+            1210,
+            1497,
+            1683,
+            2302
+          ],
+          "bw": 473,
+          "bh": 805,
+          "yolo_label": "advertisement",
+          "gamma": 0.9900292831536511,
+          "typo_density": 0.05404645910192889,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9947
+        }
+      ]
+    },
+    {
+      "page_index": 7,
+      "filename": "1946-01-10_page_002.jpg",
+      "total_regions": 102,
+      "verified_ads": 6,
+      "protected_news": 96,
+      "editorial_shielded": 36,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-10_page_002.jpg",
+      "ads": [
+        {
+          "box": [
+            285,
+            146,
+            506,
+            464
+          ],
+          "bw": 221,
+          "bh": 318,
+          "yolo_label": "advertisement",
+          "gamma": 0.9984276729559749,
+          "typo_density": 0.37003045049133404,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9293
+        },
+        {
+          "box": [
+            41,
+            679,
+            272,
+            913
+          ],
+          "bw": 231,
+          "bh": 234,
+          "yolo_label": "advertisement",
+          "gamma": 0.9978632478632479,
+          "typo_density": 0.18697968697622785,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9993
+        },
+        {
+          "box": [
+            290,
+            476,
+            490,
+            636
+          ],
+          "bw": 200,
+          "bh": 160,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.11562499999638672,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9969
+        },
+        {
+          "box": [
+            42,
+            418,
+            272,
+            675
+          ],
+          "bw": 230,
+          "bh": 257,
+          "yolo_label": "advertisement",
+          "gamma": 0.9980544747081712,
+          "typo_density": 0.16966672305583375,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9943
+        },
+        {
+          "box": [
+            43,
+            142,
+            273,
+            413
+          ],
+          "bw": 230,
+          "bh": 271,
+          "yolo_label": "advertisement",
+          "gamma": 0.9969035777314295,
+          "typo_density": 0.18360340124845814,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.94
+        },
+        {
+          "box": [
+            48,
+            1038,
+            259,
+            1258
+          ],
+          "bw": 211,
+          "bh": 220,
+          "yolo_label": "advertisement",
+          "gamma": 0.9965909090909091,
+          "typo_density": 0.0450667815587017,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9994
+        }
+      ]
+    },
+    {
+      "page_index": 8,
+      "filename": "1946-01-10_page_003.jpg",
+      "total_regions": 90,
+      "verified_ads": 5,
+      "protected_news": 85,
+      "editorial_shielded": 39,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-10_page_003.jpg",
+      "ads": [
+        {
+          "box": [
+            509,
+            1194,
+            730,
+            1639
+          ],
+          "bw": 221,
+          "bh": 445,
+          "yolo_label": "paragraph",
+          "gamma": 0.99549036554985,
+          "typo_density": 0.23586354161130854,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9986
+        },
+        {
+          "box": [
+            1217,
+            1064,
+            1654,
+            1671
+          ],
+          "bw": 437,
+          "bh": 607,
+          "yolo_label": "advertisement",
+          "gamma": 0.9971169686985173,
+          "typo_density": 0.13440825758924518,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9994
+        },
+        {
+          "box": [
+            82,
+            1829,
+            487,
+            2296
+          ],
+          "bw": 405,
+          "bh": 467,
+          "yolo_label": "advertisement",
+          "gamma": 0.9909046448304121,
+          "typo_density": 0.1681814576880631,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 1.0
+        },
+        {
+          "box": [
+            51,
+            1085,
+            493,
+            1790
+          ],
+          "bw": 442,
+          "bh": 705,
+          "yolo_label": "advertisement",
+          "gamma": 0.9967411187060748,
+          "typo_density": 0.11773049645352289,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 1.0
+        },
+        {
+          "box": [
+            1207,
+            1692,
+            1663,
+            2300
+          ],
+          "bw": 456,
+          "bh": 608,
+          "yolo_label": "advertisement",
+          "gamma": 0.9991776315789473,
+          "typo_density": 0.07189591989817097,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9996
+        }
+      ]
+    },
+    {
+      "page_index": 9,
+      "filename": "1946-01-11_page_001.jpg",
+      "total_regions": 83,
+      "verified_ads": 4,
+      "protected_news": 79,
+      "editorial_shielded": 38,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-11_page_001.jpg",
+      "ads": [
+        {
+          "box": [
+            1203,
+            1151,
+            1633,
+            1748
+          ],
+          "bw": 430,
+          "bh": 597,
+          "yolo_label": "advertisement",
+          "gamma": 0.9567128277044135,
+          "typo_density": 0.066355030968539,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9907
+        },
+        {
+          "box": [
+            54,
+            1015,
+            491,
+            1624
+          ],
+          "bw": 437,
+          "bh": 609,
+          "yolo_label": "advertisement",
+          "gamma": 0.9831954323590084,
+          "typo_density": 0.06313760413002845,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9999
+        },
+        {
+          "box": [
+            1200,
+            1775,
+            1644,
+            2274
+          ],
+          "bw": 444,
+          "bh": 499,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.14560201483983462,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9979
+        },
+        {
+          "box": [
+            55,
+            1665,
+            491,
+            2283
+          ],
+          "bw": 436,
+          "bh": 618,
+          "yolo_label": "advertisement",
+          "gamma": 0.9935590540660907,
+          "typo_density": 0.12482556931161179,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9979
+        }
+      ]
+    },
+    {
+      "page_index": 10,
+      "filename": "1946-01-11_page_002.jpg",
+      "total_regions": 82,
+      "verified_ads": 6,
+      "protected_news": 76,
+      "editorial_shielded": 41,
+      "annotated_scan_path": "C:\\Users\\shiny\\Desktop\\Test5_RealWorld_Evaluation\\annotated_scans\\Annotated_1946-01-11_page_002.jpg",
+      "ads": [
+        {
+          "box": [
+            959,
+            1540,
+            1182,
+            1982
+          ],
+          "bw": 223,
+          "bh": 442,
+          "yolo_label": "paragraph",
+          "gamma": 0.9960610149544468,
+          "typo_density": 0.22418481017567737,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9745
+        },
+        {
+          "box": [
+            46,
+            1270,
+            270,
+            1392
+          ],
+          "bw": 224,
+          "bh": 122,
+          "yolo_label": "advertisement",
+          "gamma": 1.0,
+          "typo_density": 0.1648126463639925,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.5304
+        },
+        {
+          "box": [
+            54,
+            700,
+            280,
+            1032
+          ],
+          "bw": 226,
+          "bh": 332,
+          "yolo_label": "advertisement",
+          "gamma": 0.9966347691651561,
+          "typo_density": 0.20463269004951712,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9877
+        },
+        {
+          "box": [
+            47,
+            1038,
+            273,
+            1270
+          ],
+          "bw": 226,
+          "bh": 232,
+          "yolo_label": "advertisement",
+          "gamma": 0.9989224137931034,
+          "typo_density": 0.1862602990504604,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9998
+        },
+        {
+          "box": [
+            42,
+            1395,
+            266,
+            1498
+          ],
+          "bw": 224,
+          "bh": 103,
+          "yolo_label": "advertisement",
+          "gamma": 0.9988839285714286,
+          "typo_density": 0.15239251039561405,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.5952
+        },
+        {
+          "box": [
+            283,
+            486,
+            513,
+            855
+          ],
+          "bw": 230,
+          "bh": 369,
+          "yolo_label": "advertisement",
+          "gamma": 0.9978260869565218,
+          "typo_density": 0.1539648874731476,
+          "char_count": 0,
+          "shannon_H": 0.0,
+          "ad_probability": 0.9209
+        }
+      ]
+    }
+  ]
+}

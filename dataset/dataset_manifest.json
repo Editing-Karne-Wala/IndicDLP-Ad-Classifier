@@ -1,0 +1,30 @@
+{
+  "dataset_name": "Hardened_Ad_Dataset",
+  "description": "Historical Bengali Newspaper Ad & Hard-Negative Editorial Corpus",
+  "random_seed": 42,
+  "split_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "counts": {
+    "total_samples": 68043,
+    "total_ads": 30405,
+    "total_non_ads": 37638,
+    "train": {
+      "ad": 24324,
+      "non_ad": 30110,
+      "total": 54434
+    },
+    "val": {
+      "ad": 3040,
+      "non_ad": 3763,
+      "total": 6803
+    },
+    "test": {
+      "ad": 3041,
+      "non_ad": 3765,
+      "total": 6806
+    }
+  }
+}
