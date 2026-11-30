@@ -1,6 +1,7 @@
 # Detection of Advertisements in Historical Bengali Newspapers
 
 **Project:** IndicDLP (Jugantar 1946 Broadsheet Archive)  
+
 **Institution:** IDEAS-TIH, ISI Kolkata
 **Supervision:** Dr. Sujoy Kumar Biswas, Mr. Ritam Ghosh
 
