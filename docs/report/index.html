@@ -170,7 +170,9 @@
     .toc-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 4px 22px;
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      gap: 5px 24px;
     }
     .toc-grid a {
       color: var(--ink);
@@ -331,7 +333,8 @@
     }
     @media (max-width: 760px) {
       .page-sheet { padding: 20px 16px; margin: 10px; }
-      .fig-grid-2, .toc-grid, .cover-meta-grid { grid-template-columns: 1fr; }
+      .fig-grid-2, .cover-meta-grid { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
     }
 
     a.code-link { text-decoration: none; display: inline-flex; align-items: center; }
@@ -388,14 +391,14 @@
     <div class="toc-box">
       <h3>Contents</h3>
       <div class="toc-grid">
-        <a href="#sec1" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>1.</strong> Abstract &amp; Keywords</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 2</span></a>
-        <a href="#sec5" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>5.</strong> Data Analysis &amp; Results (Figs. 6&ndash;9)</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 8</span></a>
-        <a href="#sec2" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>2.</strong> Introduction (Fig. 1)</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 2</span></a>
-        <a href="#sec6" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>6.</strong> Discussion and Limitations</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 12</span></a>
-        <a href="#sec3" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>3.</strong> Problem Statement &amp; Objectives</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 4</span></a>
-        <a href="#sec7" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>7.</strong> Conclusion &amp; Future Work</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 12</span></a>
-        <a href="#sec4" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>4.</strong> Methodology (Figs. 3&ndash;5)</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 5</span></a>
-        <a href="#sec8" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><strong>8.</strong> Artifacts &amp; References</span><span style="font-family:Consolas,monospace;color:var(--slate);font-size:12px;white-space:nowrap;flex-shrink:0">p. 13</span></a>
+        <a href="#sec1"><strong>1.</strong> Abstract &amp; Keywords</a>
+        <a href="#sec2"><strong>2.</strong> Introduction (Fig. 1)</a>
+        <a href="#sec3"><strong>3.</strong> Problem Statement &amp; Objectives (Fig. 2)</a>
+        <a href="#sec4"><strong>4.</strong> Methodology (Figs. 3&ndash;5)</a>
+        <a href="#sec5"><strong>5.</strong> Data Analysis, Experiments &amp; Results (Figs. 6&ndash;9)</a>
+        <a href="#sec6"><strong>6.</strong> Discussion and Limitations</a>
+        <a href="#sec7"><strong>7.</strong> Conclusion and Future Work (3D Unwrapping)</a>
+        <a href="#sec8"><strong>8.</strong> Artifacts, Acknowledgements &amp; References</a>
       </div>
     </div>
 
