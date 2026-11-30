@@ -3,7 +3,9 @@
 **Project:** IndicDLP (Jugantar 1946 Broadsheet Archive)  
 **Institution:** IDEAS-TIH, ISI Kolkata
 **Supervision:** Dr. Sujoy Kumar Biswas, Mr. Ritam Ghosh
+
 **Checkpoint:** `checkpoints/hardened_best_resnet18.pt`  
+
 **Notebook:** `notebooks/hardened_ad_classifier_benchmark.ipynb`  
 
 ---
