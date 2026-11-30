@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR</title>
+  <style>
+    :root {
+      --cobalt: #1D4ED8;
+      --cobalt-deep: #1E3A8A;
+      --sky-wash: #EFF6FF;
+      --sky-border: #BFDBFE;
+      --emerald: #059669;
+      --mint-wash: #ECFDF5;
+      --rose: #E11D48;
+      --amber: #D97706;
+      --amber-wash: #FFFBEB;
+      --ink: #1E293B;
+      --slate: #475569;
+      --rule: #CBD5E1;
+      --bg-outer: #E8EEF7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #E8EEF7 0%, #F4F7FB 100%);
+      color: var(--ink);
+      line-height: 1.60;
+    }
+
+    /* Sticky Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-title {
+      font-weight: 700;
+      color: var(--cobalt-deep);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--sky-wash); border-color: var(--cobalt); color: var(--cobalt); }
+    .btn-primary { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .btn-primary:hover { background: var(--cobalt-deep); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn-emerald:hover { background: #047857; color: #fff; }
+
+    /* Paper Sheet */
+    .page-sheet {
+      max-width: 940px;
+      margin: 26px auto 48px auto;
+      background: #FFFFFF;
+      padding: 46px 56px;
+      border-radius: 6px;
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    /* Formal Cover Card (Rajdip structure + Abhinav Cobalt/Sky color) */
+    .cover-card {
+      background: var(--sky-wash);
+      border: 1px solid var(--cobalt);
+      border-top: 5px solid var(--cobalt);
+      border-bottom: 3px solid var(--rose);
+      border-radius: 6px;
+      padding: 34px 36px 28px 36px;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .cover-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .cover-card h1 {
+      margin: 0 0 8px 0;
+      font-size: 30px;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+    .cover-sub {
+      font-size: 16px;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+    .cover-divider {
+      width: 140px;
+      height: 3px;
+      background: var(--rose);
+      margin: 0 auto 14px auto;
+    }
+    .cover-note {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--slate);
+      max-width: 680px;
+      margin: 0 auto 22px auto;
+    }
+    .cover-meta-box {
+      background: #FFFFFF;
+      border: 1px solid var(--sky-border);
+      border-radius: 5px;
+      padding: 14px 20px;
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto 20px auto;
+      font-size: 13.8px;
+    }
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      row-gap: 7px;
+      column-gap: 12px;
+    }
+    .cover-meta-grid .lbl { font-weight: 700; color: var(--ink); }
+    .cover-org {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--cobalt-deep);
+    }
+
+    /* Table of Contents Box */
+    .toc-box {
+      background: #F8FAFC;
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--emerald);
+      border-radius: 5px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      font-size: 13.8px;
+    }
+    .toc-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: var(--cobalt-deep);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 22px;
+    }
+    .toc-grid a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .toc-grid a:hover { color: var(--cobalt); text-decoration: underline; }
+
+    /* Abstract Box */
+    .abstract-box {
+      background: var(--sky-wash);
+      border: 1px solid var(--sky-border);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 14.2px;
+    }
+    .abstract-box p { margin: 0 0 8px 0; }
+    .keywords { font-size: 13.2px; color: var(--ink); margin-top: 8px; }
+
+    /* Headings */
+    h2.sec {
+      color: var(--cobalt-deep);
+      font-size: 20.5px;
+      margin: 30px 0 12px 0;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--cobalt);
+    }
+    h2.sec span.num { color: var(--rose); margin-right: 8px; }
+    h3.subsec {
+      color: var(--ink);
+      font-size: 16px;
+      margin: 18px 0 8px 0;
+    }
+    h3.subsec span.num { color: var(--cobalt); margin-right: 6px; }
+
+    p { margin: 0 0 10px 0; font-size: 14.5px; }
+    ul, ol { margin: 6px 0 12px 0; padding-left: 22px; font-size: 14.5px; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #F1F5F9;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 13px;
+      color: var(--cobalt-deep);
+    }
+
+    /* Callouts */
+    .math-box {
+      background: var(--sky-wash);
+      border: 1px solid var(--sky-border);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 4px;
+      padding: 15px 18px;
+      margin: 14px 0 18px 0;
+      font-size: 13.8px;
+    }
+    .eq-line {
+      font-family: Cambria, "Times New Roman", Georgia, serif;
+      background: #FFFFFF;
+      border: 1px solid var(--sky-border);
+      border-radius: 4px;
+      padding: 9px 14px;
+      margin: 8px 0 12px 0;
+      font-size: 15px;
+      text-align: center;
+      color: var(--ink);
+    }
+    .amber-box {
+      background: var(--amber-wash);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 14px 0 18px 0;
+      font-size: 14px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px 0;
+      font-size: 13.5px;
+    }
+    caption.tab-cap {
+      caption-side: top;
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+    th {
+      background: var(--sky-wash);
+      color: var(--ink);
+      text-align: left;
+      padding: 8px 10px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.2px solid var(--ink);
+    }
+    table.mint th { background: var(--mint-wash); }
+    td { padding: 7px 10px; border-bottom: 1px solid var(--rule); }
+    tr:last-child td { border-bottom: 2px solid var(--ink); }
+
+    /* Figures */
+    .fig-grid-2 {
+      display: grid;
+      grid-template-columns: 1.22fr 0.96fr;
+      gap: 16px;
+      margin: 14px 0 18px 0;
+    }
+    .fig-card {
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 8px;
+      margin: 14px 0 18px 0;
+    }
+    .fig-grid-2 .fig-card { margin: 0; }
+    .fig-card img { width: 100%; height: auto; display: block; border-radius: 2px; }
+    .fig-cap { font-size: 12.8px; color: var(--slate); margin-top: 8px; line-height: 1.45; }
+    .fig-cap strong { color: var(--ink); }
+
+    /* Raw TeX Panel */
+    #tex-panel { display: none; }
+    #tex-code {
+      width: 100%;
+      min-height: 75vh;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.8px;
+      line-height: 1.5;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 18px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page-sheet { box-shadow: none; margin: 0; padding: 14px 18px; max-width: 100%; }
+      .cover-card { break-after: page; }
+      .fig-card, .math-box, .amber-box, .abstract-box, table { break-inside: avoid; }
+    }
+    @media (max-width: 760px) {
+      .page-sheet { padding: 20px 16px; margin: 10px; }
+      .fig-grid-2, .toc-grid, .cover-meta-grid { grid-template-columns: 1fr; }
+    }
+
+    a.code-link { text-decoration: none; display: inline-flex; align-items: center; }
+    a.code-link code {
+      color: var(--cobalt-deep); border: 1px solid #cbd5e1;
+      transition: all 0.15s ease; cursor: pointer;
+    }
+    a.code-link:hover code {
+      background: var(--sky-wash); border-color: var(--cobalt); color: var(--cobalt);
+    }
+    a.code-link code::after { content: ' \2197'; font-size: 0.78em; opacity: 0.65; }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-title">ISI IDEAS Autumn Internship Report &bull; CV-Enriched Edition</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" onclick="showTab('report')">Rendered Report</button>
+      <button class="btn" onclick="showTab('tex')">View <code>main.tex</code></button>
+      <button class="btn" onclick="copyTex()">Copy LaTeX</button>
+      <a class="btn btn-emerald" href="./Abhinav_ISI_TIH_Report_Overleaf.zip" download>Download Overleaf .ZIP</a>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="page-sheet" id="report-panel">
+    <!-- FORMAL COVER CARD -->
+    <div class="cover-card">
+      <div class="cover-kicker">Autumn Internship Project Report</div>
+      <h1>Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR</h1>
+      <div class="cover-sub">Advertisement Detection, Hard-Negative CNN Benchmark, and 100-Page <em>Jugantar</em> (1946) Annotation Pipeline</div>
+      <div class="cover-divider"></div>
+      <div class="cover-note">Individual component: Hardened Ad vs. Editorial CNN Evaluation Benchmark, Full-Page Structural Gating, and the 100-Page January 1946 Layout &amp; Bengali OCR Corpus</div>
+
+      <div class="cover-meta-box">
+        <div class="cover-meta-grid">
+          <div class="lbl">Student Name:</div><div>Abhinav Dey</div>
+          <div class="lbl">Intern ID:</div><div>IDEAS TIH/INTERN/2026/2323</div>
+          <div class="lbl">Course / Institute:</div><div>Computer Science and Engineering, Guru Nanak Institute of Technology, Kolkata</div>
+          <div class="lbl">Project Guide / Mentor:</div><div>Dr. Sujoy Kumar Biswas<br/>Mr. Ritam Ghosh</div>
+          <div class="lbl">Period of Internship:</div><div>21<sup>st</sup> September 2026 &ndash; 30<sup>th</sup> November 2026</div>
+          <div class="lbl">GitHub Repositories:</div>
+          <div>
+            <a href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier" target="_blank">github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier</a><br/>
+            <a href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR" target="_blank">github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR</a>
+          </div>
+        </div>
+      </div>
+      <div class="cover-org">Submitted to: IDEAS &ndash; Institute of Data Engineering, Analytics and Science Foundation, Indian Statistical Institute, Kolkata</div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-box">
+      <h3>Contents</h3>
+      <div class="toc-grid">
+        <a href="#sec1"><strong>1.</strong> Abstract &amp; Keywords</a>
+        <a href="#sec5"><strong>5.</strong> Data Analysis, Experiments &amp; Results (Figs. 6&ndash;9)</a>
+        <a href="#sec2"><strong>2.</strong> Introduction (Fig. 1)</a>
+        <a href="#sec6"><strong>6.</strong> Discussion and Limitations</a>
+        <a href="#sec3"><strong>3.</strong> Problem Statement &amp; Objectives (Fig. 2)</a>
+        <a href="#sec7"><strong>7.</strong> Conclusion and Future Work (3D Unwrapping)</a>
+        <a href="#sec4"><strong>4.</strong> Methodology (Figs. 3&ndash;5)</a>
+        <a href="#sec8"><strong>8.</strong> Artifacts, Acknowledgements &amp; References</a>
+      </div>
+    </div>
+
+    <!-- 1. ABSTRACT -->
+    <h2 class="sec" id="sec1"><span class="num">1.</span>Abstract</h2>
+    <div class="abstract-box">
+      <p>Digitizing historical Indian newspapers requires accurate separation of editorial content from commercial advertisements prior to Optical Character Recognition (OCR). In practice, degraded archival broadsheets, characterized by faded ink, bleed-through, broken borders, and dense multi-column layouts, increase OCR latency and error rates while causing generic layout detectors to output thousands of advertisement regions alongside news articles. During our 100-page Bengali annotation pass on the 1946 <em>Jugantar</em> archive (IndicDLP), <strong>2,508 out of 8,258</strong> automatically detected regions (<strong>30.4%</strong>) were advertisements that had to be manually pruned in Label Studio before yielding <strong>5,750</strong> clean editorial boxes (<strong>5,707</strong> Bengali transcriptions, <strong>99.25%</strong> coverage), establishing a clear need for automated pre-OCR ad filtering.</p>
+      <p>To address this, we present an end-to-end advertisement detection benchmark built over 800 <em>Jugantar</em> (1946) broadsheet scans. To eliminate false alarms on bordered editorial bulletins and narrow single-column stories that previously degraded full-page inference, we mined hard negatives across 700 unseen scans to construct a stratified <strong>68,043-crop</strong> corpus (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open Hardened_Ad_Dataset on GitHub"><code>Hardened_Ad_Dataset</code></a>). Variable aspect-ratio regions are standardized using bicubic 224 &times; 224 letterbox padding to prevent distortion of Bengali character strokes. Tuning all hyperparameters and thresholds strictly on the evaluation split, <strong>ResNet-18</strong> achieves <strong>85.01% accuracy</strong>, <strong>0.8395 F1-score</strong>, and <strong>0.9334 ROC-AUC</strong> on the held-out test split, cutting editorial false positives by <strong>27.1%</strong> compared to a Modified LeNet-5 baseline (82.41% accuracy, 0.8203 F1). Combined with structural layout gating (masthead shielding, editorial tag exclusion, and caption pairing) across 30 real-world broadsheets, the pipeline isolates <strong>367</strong> advertisements while protecting <strong>2,247</strong> news regions at &approx; 4.85 s/page.</p>
+      <div class="keywords"><strong>Keywords:</strong> Historical Document Analysis; Advertisement Detection; Document Layout Analysis; Bengali OCR; Hard Negative Mining; ResNet-18; LeNet-5; Broadsheet Digitization.</div>
+    </div>
+
+    <!-- 2. INTRODUCTION -->
+    <h2 class="sec" id="sec2"><span class="num">2.</span>Introduction</h2>
+    <h3 class="subsec"><span class="num">2.1</span>Background and Relevance</h3>
+    <p>When digitizing historical Indian newspapers, specifically our 1946 <em>Jugantar</em> Bengali archive under IndicDLP [1], the primary bottleneck is not solely reading characters, but separating editorial articles from commercial advertisements before OCR runs. As shown in Figure 1, degraded 1946 scans contain faded ink, paper bleed-through, and tight multi-column typography where advertisements sit immediately beside news columns. Running vision-language or local OCR across thousands of unwanted advertisement cutouts wastes GPU compute, burns free-tier Gemini API rate limits, and slows human verification.</p>
+    <p>During our 100-page editorial annotation pass on the assigned January 1946 set, running the IndicDLP YOLOv10x layout detector (<a class="code-link" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener" title="Open md2_PT_indicdlp_FT.pt on GitHub"><code>md2_PT_indicdlp_FT.pt</code></a>) produced <strong>8,258</strong> raw bounding boxes. Out of these, <strong>2,508 boxes (30.4%)</strong> were advertisements requiring manual inspection and deletion in Label Studio [5] before reaching <strong>5,750</strong> clean editorial boxes and <strong>5,707</strong> Bengali OCR transcriptions.</p>
+
+    <div class="fig-card">
+      <img src="figures/fig_intro_scan_challenges.png" alt="Figure 1: Intro Scan Challenges" />
+      <div class="fig-cap"><strong>Figure 1.</strong> (a) Degraded 1946 <em>Jugantar</em> scan showing faded ink and tight columns; (b) mixed commercial ads (green) and editorial regions (blue/amber); (c) pre-OCR ad burden across 100 annotated pages (30.4% ad boxes pruned manually).</div>
+    </div>
+
+    <h3 class="subsec"><span class="num">2.2</span>Data Sources and Purpose</h3>
+    <p>Scans come from 800 broadsheets of the 1946 <em>Jugantar</em> archive (1714 &times; 2420 px, National Digital Library of India [8]), divided into eight 100-page sets (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/interns.xlsx" target="_blank" rel="noopener" title="Open dataset/interns.xlsx on GitHub"><code>dataset/interns.xlsx</code></a>). The first 100-page set (January 1946 issues) served for editorial annotation, Bengali OCR, and held-out full-page testing, while the remaining 700 unseen broadsheets supplied training, evaluation, and test crops for automated advertisement detection.</p>
+    <p>At first glance, separating ads from non-ads looked straightforward: training LeNet-5 and ResNet-18 on an initial 8,236-crop collection (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples" target="_blank" rel="noopener" title="Open Ad_Dataset on GitHub"><code>Ad_Dataset</code></a>) yielded roughly 98% accuracy. Yet on full broadsheet scans, naive classifiers broke down: framed news bulletins were flagged as display ads, and tall single-column stories squashed sideways resembled text classifieds. The purpose of this work is to solve that full-page generalization gap cleanly while delivering both a reproducible ad-detection benchmark and a verified 100-page Bengali OCR corpus.</p>
+
+    <!-- 3. PROBLEM STATEMENT AND PROJECT OBJECTIVES -->
+    <h2 class="sec" id="sec3"><span class="num">3.</span>Problem Statement and Project Objectives</h2>
+    <h3 class="subsec"><span class="num">3.1</span>Problem Statement</h3>
+    <p>While general layout models such as YOLOv10x locate broadsheet regions reliably, they do not separate commercial advertisements from editorial text, leaving 30.4% unwanted ad regions mixed into our raw detections. Meanwhile, standard crop-level CNNs fail on full newspaper scans for three specific visual reasons (illustrated in Figure 2):</p>
+    <ol>
+      <li><strong>Bordered editorial traps:</strong> Framed war bulletins, weather briefs, and sports/market notices mimic rectangular display advertisements.</li>
+      <li><strong>Aspect-ratio distortion:</strong> Directly resizing narrow columns (<em>H/W</em> &ge; 4.5) or wide headlines (<em>W/H</em> &gg; 1) to 224 &times; 224 warps Bengali character strokes and tricks CNNs into confusing elongated news blocks with text classifieds.</li>
+      <li><strong>Missing page context:</strong> Without spatial coordinates or YOLO class priors, cropped CNNs falsely flag front-page mastheads, headlines, and editorial portraits as commercial posters.</li>
+    </ol>
+
+    <div class="fig-card">
+      <img src="figures/fig_problem_traps.png" alt="Figure 2: Visual Traps" />
+      <div class="fig-cap"><strong>Figure 2.</strong> Visual Computer Vision traps in historical crops: a true cinema ad crop (left) vs. Trap 1, a dense framed news bulletin mistaken for an ad (center), and Trap 2, a wide headline warped vertically under naive 224 &times; 224 resizing (right).</div>
+    </div>
+
+    <h3 class="subsec"><span class="num">3.2</span>Project Objectives</h3>
+    <ul>
+      <li><strong>Curate a Hard-Negative Corpus:</strong> Mine framed editorial columns and extreme-aspect cutouts across 700 unseen scans alongside verified ads to construct <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open Hardened_Ad_Dataset on GitHub"><code>Hardened_Ad_Dataset</code></a> (68,043 crops, stratified 80/10/10 training / evaluation / test split).</li>
+      <li><strong>Normalize Crops Without Script Distortion:</strong> Enforce symmetric bicubic 224 &times; 224 letterbox padding across training, evaluation, testing, and full-page inference.</li>
+      <li><strong>Enforce Split Discipline Across CNN Baselines:</strong> Train Modified LeNet-5 [3] and ResNet-18 [2] on the training set, tune all hyperparameters, class weights, and confidence thresholds strictly on the evaluation set, and evaluate once on the held-out test set.</li>
+      <li><strong>Deploy Layout-Aware Pre-OCR Gating:</strong> Pair YOLOv10x [4] proposals with batched ResNet-18 scoring and structural guardrails across 30 real broadsheets (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open test1 on GitHub"><code>test1</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test5" target="_blank" rel="noopener" title="Open test5 on GitHub"><code>test5</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test6" target="_blank" rel="noopener" title="Open test6 on GitHub"><code>test6</code></a>).</li>
+      <li><strong>Deliver Clean 100-Page Editorial OCR Batches:</strong> Package YOLOv10x boxes into 10 plug-and-play Label Studio JSON batches, prune ad regions, transcribe Bengali text via Gemini Flash / EasyOCR fallback, and verify clean editorial output.</li>
+    </ul>
+
+    <!-- 4. METHODOLOGY -->
+    <h2 class="sec" id="sec4"><span class="num">4.</span>Methodology</h2>
+    <h3 class="subsec"><span class="num">4.1</span>Overall Workflow</h3>
+    <p>As illustrated in Figure 3, our methodology executes in two connected Computer Vision tracks over the 800-page <em>Jugantar</em> archive:</p>
+    <ol>
+      <li><strong>Supporting Track, 100-Page Editorial Annotation &amp; Bengali OCR (Assigned January 1946 Set):</strong> IndicDLP YOLOv10x proposes 8,258 bounding boxes across 100 broadsheets. Pages are split into 10 base64-embedded JSON batches (10 pages/file, 15.27&ndash;17.22 MB each) so Label Studio imports scans without timeouts under a 5-class template (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Headline on GitHub"><code>Headline</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Subtitle on GitHub"><code>Subtitle</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open BodyText on GitHub"><code>BodyText</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Caption on GitHub"><code>Caption</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Image on GitHub"><code>Image</code></a>). Manual inspection removes 2,508 ad boxes, retaining 5,750 editorial boxes. Regions are transcribed via Gemini Flash with multi-account API key rotation (&ge; 4.1 s pacing) and automatic EasyOCR Bangla fallback [7] on <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/src/easyocr_fallback.py" target="_blank" rel="noopener" title="Open 429 on GitHub"><code>429</code></a> quota exhaustion, yielding 5,707 verified transcriptions (99.25%).</li>
+      <li><strong>Primary Track, Pre-OCR Ad Detection Benchmark (700 Unseen Scans):</strong> Offline GPU mining (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/mine_crops.py" target="_blank" rel="noopener" title="Open mine_crops.py on GitHub"><code>mine_crops.py</code></a>) scans 700 unseen pages using YOLOv10x + Otsu typographic/edge checks to harvest &approx; 28,285 boxed-news hard negatives, &approx; 1,262 tall single columns, and 30,405 confirmed ads. Merged with our initial 8,236-crop baseline, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/build_dataset.py" target="_blank" rel="noopener" title="Open build_dataset.py on GitHub"><code>build_dataset.py</code></a> compiles 68,043 crops into 80/10/10 splits (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/build_dataset.py" target="_blank" rel="noopener" title="Open seed=42 on GitHub"><code>seed=42</code></a>). Next, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open train_benchmark.py on GitHub"><code>train_benchmark.py</code></a> trains Modified LeNet-5 and ResNet-18, locking checkpoints by evaluation F1 before testing on held-out crops and full broadsheets (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open evaluate_scans.py on GitHub"><code>evaluate_scans.py</code></a>).</li>
+    </ol>
+
+    <div class="fig-card">
+      <img src="figures/fig_methodology_pipeline.png" alt="Figure 3: Two-Stage CV Architecture" />
+      <div class="fig-cap"><strong>Figure 3.</strong> Two-stage Computer Vision architecture connecting hard-negative crop mining, 224 &times; 224 normalization, CNN evaluation tuning, and structural page gating with the 100-page Bengali OCR track.</div>
+    </div>
+
+    <h3 class="subsec"><span class="num">4.2</span>Hard-Negative Dataset and 224 &times; 224 Letterbox Normalization</h3>
+    <p>Figure 4 summarizes the composition of <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open Hardened_Ad_Dataset on GitHub"><code>Hardened_Ad_Dataset</code></a> (68,043 crops) and its 80/10/10 split. Because newspaper cutouts vary from wide banners to narrow single columns, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/ad_dataset.py" target="_blank" rel="noopener" title="Open AspectRatioPad on GitHub"><code>AspectRatioPad</code></a> (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/ad_dataset.py" target="_blank" rel="noopener" title="Open src/ad_dataset.py on GitHub"><code>src/ad_dataset.py</code></a>) applies bicubic thumbnail scaling followed by symmetric white padding (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/ad_dataset.py" target="_blank" rel="noopener" title="Open fill=255 on GitHub"><code>fill=255</code></a>) rather than naive stretching (Figure 5).</p>
+
+    <div class="fig-grid-2">
+      <div class="fig-card">
+        <img src="figures/fig1_dataset_composition.png" alt="Figure 4: Dataset Composition" />
+        <div class="fig-cap"><strong>Figure 4.</strong> <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open Hardened_Ad_Dataset on GitHub"><code>Hardened_Ad_Dataset</code></a> breakdown (68,043 crops) and stratified 80/10/10 split (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/build_dataset.py" target="_blank" rel="noopener" title="Open seed=42 on GitHub"><code>seed=42</code></a>).</div>
+      </div>
+      <div class="fig-card">
+        <img src="figures/fig2_letterbox_padding.png" alt="Figure 5: 224x224 Letterbox Padding" />
+        <div class="fig-cap"><strong>Figure 5.</strong> Bicubic 224 &times; 224 letterbox normalization preserving Bengali character strokes across varied aspect ratios.</div>
+      </div>
+    </div>
+
+    <h3 class="subsec"><span class="num">4.3</span>Model Architectures and Evaluation-Only Tuning</h3>
+    <p>We benchmark two CNNs (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/models_benchmark.py" target="_blank" rel="noopener" title="Open src/models_benchmark.py on GitHub"><code>src/models_benchmark.py</code></a>): (1) <strong>Modified LeNet-5</strong>, a 3-block Conv-BatchNorm-ReLU-Pool baseline with 7 &times; 7 adaptive pooling and <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/models_benchmark.py" target="_blank" rel="noopener" title="Open Dropout(0.4) on GitHub"><code>Dropout(0.4)</code></a> (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open lr = 3e-4 on GitHub"><code>lr = 3e-4</code></a>); and (2) <strong>ResNet-18</strong>, an ImageNet-pretrained backbone with a <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/models_benchmark.py" target="_blank" rel="noopener" title="Open Dropout(0.3) on GitHub"><code>Dropout(0.3)</code></a> binary head (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open lr = 1.5e-4 on GitHub"><code>lr = 1.5e-4</code></a>). Both train for 4 epochs (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open batch_size = 64 on GitHub"><code>batch_size = 64</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open AdamW on GitHub"><code>AdamW</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open CosineAnnealingLR on GitHub"><code>CosineAnnealingLR</code></a>, FP16 mixed precision) using light flip and &plusmn;3&deg; rotation augmentations strictly on the training set. All hyperparameters, inverse class weights, Epoch 3 checkpoints, and broadsheet thresholds are locked exclusively on the evaluation split before one final run on the held-out test split.</p>
+
+    <h3 class="subsec"><span class="num">4.4</span>Mathematical Formulation</h3>
+    <div class="math-box">
+      <strong>1. Aspect-Ratio-Preserving 224 &times; 224 Letterbox Padding (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/ad_dataset.py" target="_blank" rel="noopener" title="Open AspectRatioPad on GitHub"><code>AspectRatioPad</code></a>):</strong> Given a region of size (<em>w</em>, <em>h</em>) and target square <em>S</em> = 224, the uniform scale factor <em>s</em> preserves <em>w'/h' = w/h</em>:
+      <div class="eq-line"><em>s</em> = min(<em>S / w</em>, <em>S / h</em>), &nbsp;&nbsp;&nbsp; <em>w'</em> = round(<em>s &middot; w</em>), &nbsp;&nbsp;&nbsp; <em>h'</em> = round(<em>s &middot; h</em>)</div>
+      Symmetric white border padding (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/ad_dataset.py" target="_blank" rel="noopener" title="Open fill=255 on GitHub"><code>fill=255</code></a>) extends (<em>w', h'</em>) &rarr; (224, 224) prior to ImageNet channel normalization (&mu; = [0.485, 0.456, 0.406], &sigma; = [0.229, 0.224, 0.225]).
+      <br/><br/>
+      <strong>2. Inverse-Frequency Weighted Cross-Entropy:</strong> Computed solely on the training split (<em>N</em><sub>non_ad</sub> = 30,110, <em>N</em><sub>ad</sub> = 24,324):
+      <div class="eq-line"><em>w</em><sub>ad</sub> = 30,110 / 24,324 = 1.2379, &nbsp;&nbsp; <em>w</em><sub>non_ad</sub> = 1.0, &nbsp;&nbsp; <em>L</em>(<em>z</em>, <em>y</em>) = &minus;<em>w</em><sub>y</sub> log( exp(<em>z</em><sub>y</sub>) / (exp(<em>z</em><sub>0</sub>) + exp(<em>z</em><sub>1</sub>)) )</div>
+      <strong>3. Typographic Run-Length Entropy:</strong> On Otsu-binarized crops (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/mine_crops.py" target="_blank" rel="noopener" title="Open BINARY_INV + OTSU on GitHub"><code>BINARY_INV + OTSU</code></a>), 8-connected components filtered by aspect 0.15 &le; <em>w<sub>c</sub>/h<sub>c</sub></em> &le; 4.0, relative height 0.015 &le; <em>h<sub>c</sub>/h</em> &le; 0.40, fill factor 0.12 &le; fill &le; 0.88, and area<sub>c</sub> &gt; 12 yield glyph count <em>N</em><sub>char</sub>, while horizontal ink run lengths across 40 sampled rows give Shannon entropy <em>H</em><sub>run</sub> = &minus;&sum; <em>p<sub>j</sub></em> log<sub>2</sub>(<em>p<sub>j</sub></em>).
+      <br/><br/>
+      <strong>4. Class-Calibrated Broadsheet Decision Gate:</strong> Let <em>P</em> = softmax(<em>z</em>)<sub>1</sub> denote the ResNet-18 ad score for a candidate box (<em>bw, bh</em>) with YOLO class <em>&ell;</em> outside masthead/editorial shields:
+      <div class="eq-line" style="text-align:left; font-size:13.8px;">
+        &bull; <strong>&ell; &isin; {figure, image}:</strong> &nbsp; is_ad = (<em>N</em><sub>char</sub> &ge; 10) &and; (<em>P</em> &ge; 0.85)<br/>
+        &bull; <strong>&ell; &isin; {paragraph, bodytext}:</strong> &nbsp; is_ad = (<em>P</em> &ge; 0.88) &and; &not;(<em>bw</em> &lt; 300 &and; <em>bh</em> &gt; 450) &and; (<em>bh</em> &ge; 60 &and; <em>bw&middot;bh</em> &ge; 14,000)<br/>
+        &bull; <strong>otherwise (&ell; = advertisement or generic):</strong> &nbsp; is_ad = (<em>P</em> &ge; 0.70) &or; (<em>&ell;</em> = advertisement &and; <em>P</em> &ge; 0.30)
+      </div>
+    </div>
+
+    <h3 class="subsec"><span class="num">4.5</span>Software Environment and Dependencies</h3>
+    <p>All dataset mining, training, unit tests, and 30-scan evaluations ran on Windows 11 with Python 3.12.10 and CUDA on an NVIDIA GeForce RTX 2050 laptop GPU (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/requirements.txt" target="_blank" rel="noopener" title="Open PyTorch 2.5.1+cu121 on GitHub"><code>PyTorch 2.5.1+cu121</code></a>), with Label Studio running on WSL 2 Ubuntu (port 8080) for interactive 100-page box cleanup and Bengali OCR verification.</p>
+
+    <table>
+      <caption class="tab-cap">Table 1. Verified software environment and core dependencies across both repositories.</caption>
+      <thead><tr><th>Package</th><th>Verified Version</th><th>Role</th><th>Pipeline Component</th></tr></thead>
+      <tbody>
+        <tr><td>Python</td><td><code>3.12.10</code></td><td>Runtime</td><td>Dataset builder, trainer, scan evaluator, tests</td></tr>
+        <tr><td>PyTorch</td><td><code>2.5.1+cu121</code></td><td>Deep Learning</td><td>LeNet-5 / ResNet-18 training &amp; FP16 RTX 2050 inference</td></tr>
+        <tr><td>torchvision</td><td><code>0.20.1+cu121</code></td><td>Backbones</td><td>ImageNet ResNet-18, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/ad_dataset.py" target="_blank" rel="noopener" title="Open AspectRatioPad on GitHub"><code>AspectRatioPad</code></a> transforms</td></tr>
+        <tr><td>Ultralytics</td><td><code>8.4.191</code></td><td>Layout Model</td><td>IndicDLP YOLOv10x (<a class="code-link" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener" title="Open md2_PT_indicdlp_FT.pt on GitHub"><code>md2_PT_indicdlp_FT.pt</code></a>)</td></tr>
+        <tr><td>OpenCV / Pillow</td><td><code>4.11.0</code> / <code>12.0.0</code></td><td>Vision Ops</td><td>Otsu ink stats, connected glyphs, white padding</td></tr>
+        <tr><td>scikit-learn / NumPy</td><td>&ge; 1.4 / <code>2.4.6</code></td><td>Metrics</td><td>Stratified 80/10/10 split, ROC-AUC, confusion matrix</td></tr>
+        <tr><td>google-genai / EasyOCR</td><td>&ge; 1.0 / &ge; 1.7</td><td>Bengali OCR</td><td>Multi-account Gemini Flash + local EasyOCR fallback</td></tr>
+        <tr><td>Label Studio</td><td><code>1.x</code> (WSL)</td><td>Annotation QA</td><td>Manual ad pruning (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open -2,508 on GitHub"><code>-2,508</code></a> boxes) &amp; OCR verification</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 5. DATA ANALYSIS, EXPERIMENTS AND RESULTS -->
+    <h2 class="sec" id="sec5"><span class="num">5.</span>Data Analysis, Experiments and Results</h2>
+    <h3 class="subsec"><span class="num">5.1</span>Experimental Setup</h3>
+    <p>We partitioned <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open Hardened_Ad_Dataset on GitHub"><code>Hardened_Ad_Dataset</code></a> (68,043 crops: 30,405 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/ad" target="_blank" rel="noopener" title="Open ad on GitHub"><code>ad</code></a>, 37,638 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/non_ad" target="_blank" rel="noopener" title="Open non_ad on GitHub"><code>non_ad</code></a>) into:</p>
+    <ul>
+      <li><strong>Training Set (80%):</strong> 54,434 crops (24,324 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/ad" target="_blank" rel="noopener" title="Open ad on GitHub"><code>ad</code></a>, 30,110 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/non_ad" target="_blank" rel="noopener" title="Open non_ad on GitHub"><code>non_ad</code></a>).</li>
+      <li><strong>Evaluation Set (10%):</strong> 6,803 crops (3,040 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/ad" target="_blank" rel="noopener" title="Open ad on GitHub"><code>ad</code></a>, 3,763 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/non_ad" target="_blank" rel="noopener" title="Open non_ad on GitHub"><code>non_ad</code></a>), used solely for hyperparameter tuning, Epoch 3 F1 checkpoint locking, and threshold selection.</li>
+      <li><strong>Held-Out Test Set (10%):</strong> 6,806 crops (3,041 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/ad" target="_blank" rel="noopener" title="Open ad on GitHub"><code>ad</code></a>, 3,765 <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/dataset/samples/non_ad" target="_blank" rel="noopener" title="Open non_ad on GitHub"><code>non_ad</code></a>), scored once after locking all weights and gates.</li>
+    </ul>
+
+    <h3 class="subsec"><span class="num">5.2</span>Held-Out Test Benchmark Results</h3>
+    <p>On the evaluation set, ResNet-18 reached peak performance at Epoch 3 (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/metrics/hardened_benchmark_results.json" target="_blank" rel="noopener" title="Open eval_acc = 85.93% on GitHub"><code>eval_acc = 85.93%</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/metrics/hardened_benchmark_results.json" target="_blank" rel="noopener" title="Open eval_F1 = 0.8505 on GitHub"><code>eval_F1 = 0.8505</code></a>), outperforming Modified LeNet-5 (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/metrics/hardened_benchmark_results.json" target="_blank" rel="noopener" title="Open eval_acc = 83.18% on GitHub"><code>eval_acc = 83.18%</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/metrics/hardened_benchmark_results.json" target="_blank" rel="noopener" title="Open eval_F1 = 0.8290 on GitHub"><code>eval_F1 = 0.8290</code></a>). Evaluated once on the unseen 6,806-crop test split (Figure 6 and Table 2), ResNet-18 achieved <strong>85.01% accuracy</strong>, <strong>0.8395 F1-score</strong>, and <strong>0.9334 ROC-AUC</strong>, cutting editorial false positives from <strong>888</strong> (LeNet-5) down to <strong>647</strong> (<strong>27.1% reduction</strong>).</p>
+
+    <div class="fig-card">
+      <img src="figures/fig3_training_and_benchmark.png" alt="Figure 6: Validation and Held-Out Benchmark" />
+      <div class="fig-cap"><strong>Figure 6.</strong> (a) Evaluation-set F1 trajectories locking Epoch 3 checkpoints; (b) Held-out test metrics across 6,806 crops; (c) 27.1% reduction in editorial false positives using ResNet-18.</div>
+    </div>
+
+    <table>
+      <caption class="tab-cap">Table 2. Held-out test split evaluation across 6,806 unseen crops (3,041 ad / 3,765 non-ad).</caption>
+      <thead><tr><th>Metric</th><th>Modified LeNet-5</th><th>ResNet-18</th><th>Improvement</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>82.41%</td><td><strong>85.01%</strong></td><td>+2.60%</td></tr>
+        <tr><td>Precision</td><td>75.47%</td><td><strong>80.48%</strong></td><td>+5.01%</td></tr>
+        <tr><td>Recall (Ads)</td><td><strong>89.84%</strong></td><td>87.73%</td><td>-2.11%</td></tr>
+        <tr><td>F1-Score</td><td>0.8203</td><td><strong>0.8395</strong></td><td>+0.0192</td></tr>
+        <tr><td>ROC-AUC</td><td>0.9130</td><td><strong>0.9334</strong></td><td>+0.0204</td></tr>
+        <tr><td>Editorial False Positives</td><td>888</td><td><strong>647</strong></td><td><strong>-241 (-27.1% FP)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="subsec"><span class="num">5.3</span>Full-Page Broadsheet Validation</h3>
+    <p>Across 30 full-page real-world scans (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open test1 on GitHub"><code>test1</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test5" target="_blank" rel="noopener" title="Open test5 on GitHub"><code>test5</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test6" target="_blank" rel="noopener" title="Open test6 on GitHub"><code>test6</code></a>; Table 3 and Figures 7&ndash;8), structurally gated ResNet-18 isolated <strong>367</strong> advertisements while protecting <strong>2,247</strong> news boxes in <strong>145.49 s</strong> (&approx; 4.85 s/page). Figure 8 provides a zoomed-in horizontal band inspection showing commercial bank and Red Cross ads isolated cleanly beside protected news columns.</p>
+
+    <div class="fig-card">
+      <img src="figures/fig4_real_world_broadsheets.png" alt="Figure 7: Real-world annotated broadsheets" />
+      <div class="fig-cap"><strong>Figure 7.</strong> Real-world broadsheet inference on <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open test1 on GitHub"><code>test1</code></a>: (a) front page (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/annotated_scans/test1/Annotated_1946-01-01_page_001.jpg" target="_blank" rel="noopener" title="Open page_001 on GitHub"><code>page_001</code></a>) shields mastheads and portraits (blue/amber) while isolating bank/Red Cross ads (green); (b) commercial page (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/annotated_scans/test1/Annotated_1946-01-01_page_005.jpg" target="_blank" rel="noopener" title="Open page_005 on GitHub"><code>page_005</code></a>) isolates dense cinema and classified ads cleanly.</div>
+    </div>
+
+    <div class="fig-card">
+      <img src="figures/fig_band_zoom.png" alt="Figure 8: Zoomed Broadsheet Band" />
+      <div class="fig-cap"><strong>Figure 8.</strong> Zoomed horizontal band of <em>Jugantar</em> (1 Jan 1946, Page 1): unprocessed scan band (a) vs. ResNet-18 + structural gating (b), separating bank/Red Cross ads (green) from adjacent news text (blue).</div>
+    </div>
+
+    <table>
+      <caption class="tab-cap">Table 3. Full-page structurally gated inference across 30 broadsheets (10 pages per batch, RTX 2050).</caption>
+      <thead><tr><th>Held-Out Batch (10 Pages Each)</th><th>Verified Ads (Green)</th><th>Protected Editorial (Blue/Amber)</th><th>Total / Avg Runtime</th></tr></thead>
+      <tbody>
+        <tr><td><a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open test1 on GitHub"><code>test1</code></a> (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open 1946-01-01 on GitHub"><code>1946-01-01</code></a>&ndash;<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open 01-04 on GitHub"><code>01-04</code></a>)</td><td>136</td><td>739</td><td>47.80 s (<strong>4.78 s/pg</strong>)</td></tr>
+        <tr><td><a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test5" target="_blank" rel="noopener" title="Open test5 on GitHub"><code>test5</code></a> (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test5" target="_blank" rel="noopener" title="Open 1946-01-03 on GitHub"><code>1946-01-03</code></a>&ndash;<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test5" target="_blank" rel="noopener" title="Open 01-11 on GitHub"><code>01-11</code></a>)</td><td>113</td><td>764</td><td>46.00 s (<strong>4.60 s/pg</strong>)</td></tr>
+        <tr><td><a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test6" target="_blank" rel="noopener" title="Open test6 on GitHub"><code>test6</code></a> (January 1946 subset)</td><td>118</td><td>744</td><td>51.69 s (<strong>5.17 s/pg</strong>)</td></tr>
+        <tr><td><strong>Total / Mean (30 Scans)</strong></td><td><strong>367 Ads</strong></td><td><strong>2,247 News Regions</strong></td><td><strong>145.49 s (&approx;4.85 s/pg)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="subsec"><span class="num">5.4</span>Supporting 100-Page Editorial OCR Corpus</h3>
+    <p>On our assigned 100-page January 1946 set (Figure 9 and Table 4), manual verification deleted <strong>2,508</strong> ad boxes out of 8,258 raw YOLOv10x detections, leaving <strong>5,750</strong> clean editorial boxes (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open BodyText: 3,974 on GitHub"><code>BodyText: 3,974</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Headline: 896 on GitHub"><code>Headline: 896</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Subtitle: 735 on GitHub"><code>Subtitle: 735</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Image: 84 on GitHub"><code>Image: 84</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open Caption: 61 on GitHub"><code>Caption: 61</code></a>) and <strong>5,707</strong> verified Bengali OCR transcriptions (<strong>99.25%</strong>).</p>
+
+    <div class="fig-card">
+      <img src="figures/fig5_100page_annotation_ocr.png" alt="Figure 9: 100-Page Annotation and OCR Summary" />
+      <div class="fig-cap"><strong>Figure 9.</strong> Supporting 100-page editorial corpus: (a) pruning 2,508 ad boxes out of 8,258 YOLO detections yields 5,750 boxes and 5,707 Bengali transcriptions (99.25%); (b) final 5-class editorial label breakdown.</div>
+    </div>
+
+    <table class="mint">
+      <caption class="tab-cap">Table 4. Supporting 100-page editorial corpus (assigned January 1946 set, 10 base64 JSON files totaling 164.74 MB).</caption>
+      <thead><tr><th>Pipeline Stage</th><th>Pages</th><th>Bounding Boxes</th><th>OCR Transcriptions</th><th>Outcome / Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Stage 1 (Raw YOLOv10x + Gemini/EasyOCR)</td><td>100</td><td>8,258</td><td>8,206</td><td>99.4% raw pre-cleanup</td></tr>
+        <tr><td>Stage 2 (Manual Label Studio Ad Pruning)</td><td>100</td><td><strong>5,750</strong></td><td><strong>5,707</strong></td><td><strong>2,508 ads removed; 99.25% OCR</strong></td></tr>
+      </tbody>
+    </table>
+
+    <!-- 6. DISCUSSION AND LIMITATIONS -->
+    <h2 class="sec" id="sec6"><span class="num">6.</span>Discussion and Limitations</h2>
+    <div class="amber-box">
+      <strong>Key Analytical Takeaways &amp; Observed Gaps:</strong>
+      <ul style="margin-bottom:0;">
+        <li><strong>Why 85.01% beats an &ldquo;easy&rdquo; 98% benchmark:</strong> Simple crop splits omit framed news boxes, letting shallow CNNs memorize border lines. Loading our held-out test split with 29.5k+ deceptive boxed bulletins and extreme-aspect columns forces genuine typographic discrimination, where ResNet-18 eliminates 27.1% of LeNet-5&rsquo;s false alarms.</li>
+        <li><strong>Effectiveness &amp; edge cases of broadsheet gating:</strong> Structural guards protect portrait-caption pairs and dropped false alarms on dense inner sheets (e.g. <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/annotated_scans/test6/Annotated_1946-01-06_page_008.jpg" target="_blank" rel="noopener" title="Open page_008 on GitHub"><code>page_008</code></a> dropped from 14 FPs to 1). Three honest corner cases remain: roughly one paragraph per news page still crosses <em>P</em> &ge; 0.88, corner ear-panel ads on front pages inside <em>y</em><sub>1</sub> &lt; 0.18<em>H</em> get suppressed by the masthead guard, and 2&ndash;3 low-contrast cinema ads per packed <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/results/annotated_scans/test1/Annotated_1946-01-01_page_005.jpg" target="_blank" rel="noopener" title="Open page_005 on GitHub"><code>page_005</code></a> spread are missed when YOLOv10x tags them as generic <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open paragraph on GitHub"><code>paragraph</code></a>/<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open figure on GitHub"><code>figure</code></a>.</li>
+      </ul>
+    </div>
+
+    <!-- 7. CONCLUSION AND FUTURE WORK -->
+    <h2 class="sec" id="sec7"><span class="num">7.</span>Conclusion and Future Work</h2>
+    <p>We delivered a reproducible pre-OCR advertisement detection benchmark for degraded 1946 Bengali broadsheets (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open Hardened_Ad_Dataset on GitHub"><code>Hardened_Ad_Dataset</code></a>: 68,043 crops across strict 80/10/10 training, evaluation, and test splits), pairing distortion-free 224 &times; 224 padding and evaluation-tuned ResNet-18 (85.01% test accuracy, 0.9334 ROC-AUC, &minus;27.1% editorial false alarms over LeNet-5) with structural broadsheet gating across 30 scans (367 ads isolated, 2,247 news blocks safe at &approx;4.85 s/page), alongside a clean 100-page editorial Bengali corpus (5,750 boxes, 5,707 transcriptions).</p>
+    <p>Future work directions include: (1) expanding data collection across additional historical issues to gather substantially more ad and hard-negative non-ad crops and training deeper modern vision architectures for stronger generalization on low-contrast classifieds and ear-panel ads; and (2) making folded, curved, or damaged broadsheets truly indexable, searchable, and browsable via <strong>3D graph-based virtual unwrapping</strong>, inspired by Seales et al.&rsquo;s En-Gedi scroll unwrapping [9] and the Vesuvius problem, we plan to model each scanned sheet as a mathematical surface graph <em>G = (V, E)</em> in 3D space to flatten curvature and align multi-page archives before layout parsing and OCR.</p>
+
+    <!-- 8. ARTIFACTS, ACKNOWLEDGEMENTS AND REFERENCES -->
+    <h2 class="sec" id="sec8"><span class="num">8.</span>Artifacts, Acknowledgements and References</h2>
+    <h3 class="subsec"><span class="num">8.1</span>Artifacts and Demonstrations</h3>
+    <ul>
+      <li><strong>Repositories:</strong> <a href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier" target="_blank">https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier</a> and <a href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR" target="_blank">https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR</a></li>
+      <li><strong>Demo / Slides:</strong> Interactive 15-Slide Web Presentation (<a class="code-link" href="https://editing-karne-wala.github.io/IndicDLP-Ad-Classifier/" target="_blank" rel="noopener" title="Open Interactive Web Presentation on GitHub Pages"><code>editing-karne-wala.github.io/IndicDLP-Ad-Classifier/</code></a>) and pre-rendered evaluation notebooks (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/notebooks/hardened_ad_classifier_benchmark.ipynb" target="_blank" rel="noopener" title="Open notebooks/hardened_ad_classifier_benchmark.ipynb on GitHub"><code>notebooks/hardened_ad_classifier_benchmark.ipynb</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/notebooks/annotation_ocr_overview.ipynb" target="_blank" rel="noopener" title="Open notebooks/annotation_ocr_overview.ipynb on GitHub"><code>notebooks/annotation_ocr_overview.ipynb</code></a>).</li>
+      <li><strong>Appendix Materials:</strong> Technical reproduction guides (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/REPORT.md" target="_blank" rel="noopener" title="Open REPORT.md on GitHub"><code>REPORT.md</code></a>), Label Studio 5-class XML schema (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/configs/label_studio_ocr_config.xml" target="_blank" rel="noopener" title="Open configs/label_studio_ocr_config.xml on GitHub"><code>configs/label_studio_ocr_config.xml</code></a>), and bundled scan allocation sheet (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/interns.xlsx" target="_blank" rel="noopener" title="Open dataset/interns.xlsx on GitHub"><code>dataset/interns.xlsx</code></a>) inside both repositories.</li>
+    </ul>
+
+    <h3 class="subsec"><span class="num">8.2</span>Acknowledgements</h3>
+    <p>I thank Dr. Sujoy Kumar Biswas for his mentorship and supervision throughout the internship, and Mr. Ritam Ghosh for archive coordination, sharing the scan distribution sheet (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/interns.xlsx" target="_blank" rel="noopener" title="Open interns.xlsx on GitHub"><code>interns.xlsx</code></a>), technical feedback, and support. I am also grateful to IDEAS-TIH, Indian Statistical Institute, Kolkata for hosting the project, to AI4Bharat and the IndicDLP authors for releasing the dataset and pretrained layout checkpoints, to the National Digital Library of India (NDLI) for the 1946 <em>Jugantar</em> newspaper scans, and to my fellow interns for collaborative annotation discussions.</p>
+
+    <h3 class="subsec"><span class="num">8.3</span>References</h3>
+    <ol style="font-size:13px; color:var(--slate);">
+      <li>O. Nath, S. Kukkala, M. Khapra, and R. K. Sarvadevabhatla, &ldquo;IndicDLP: A Foundational Dataset for Multi-Lingual and Multi-Domain Document Layout Parsing,&rdquo; <em>arXiv:2512.20236</em>, 2025. Weights: <a href="https://zenodo.org/records/15881917" target="_blank">https://zenodo.org/records/15881917</a>.</li>
+      <li>K. He, X. Zhang, S. Ren, and J. Sun, &ldquo;Deep Residual Learning for Image Recognition,&rdquo; in <em>Proc. IEEE CVPR</em>, 2016, pp. 770&ndash;778.</li>
+      <li>Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, &ldquo;Gradient-Based Learning Applied to Document Recognition,&rdquo; <em>Proc. IEEE</em>, vol. 86, no. 11, pp. 2278&ndash;2324, 1998.</li>
+      <li>A. Wang, H. Chen, L. Liu et al. &ldquo;YOLOv10: Real-Time End-to-End Object Detection,&rdquo; in <em>NeurIPS</em>, 2024.</li>
+      <li>HumanSignal, &ldquo;Label Studio Open Source Data Labeling Platform,&rdquo; <a href="https://labelstud.io" target="_blank">https://labelstud.io</a>.</li>
+      <li>Google, &ldquo;Gemini API Documentation,&rdquo; <a href="https://ai.google.dev/gemini-api/docs/image-understanding" target="_blank">https://ai.google.dev/gemini-api/docs/image-understanding</a>.</li>
+      <li>JaidedAI, &ldquo;EasyOCR: Ready-to-use OCR with 80+ supported languages,&rdquo; <a href="https://github.com/JaidedAI/EasyOCR" target="_blank">https://github.com/JaidedAI/EasyOCR</a>.</li>
+      <li>National Digital Library of India (NDLI), Historical Newspaper Archives (<em>Jugantar</em>, 1946), <a href="https://www.ndl.iitkgp.ac.in/ndl_nw" target="_blank">https://www.ndl.iitkgp.ac.in/ndl_nw</a>.</li>
+      <li>W. B. Seales, C. S. Parker, M. Segal, E. Tov, P. Shor, and Y. Porath, &ldquo;From damage to discovery via virtual unwrapping: Reading the scroll from En-Gedi,&rdquo; <em>Science Advances</em>, vol. 2, no. 9, e1601247, 2016.</li>
+    </ol>
+  </div>
+
+  <div class="page-sheet" id="tex-panel">
+    <h2 class="sec" style="margin-top:0;"><span class="num">TeX</span>Overleaf LaTeX Source (<code>main.tex</code>)</h2>
+    <div id="tex-code">Loading main.tex...</div>
+  </div>
+
+  <script>
+    let cachedTex = null;
+    async function loadTex() {
+      if (cachedTex !== null) return cachedTex;
+      const res = await fetch('/main.tex');
+      cachedTex = await res.text();
+      document.getElementById('tex-code').textContent = cachedTex;
+      return cachedTex;
+    }
+    function showTab(tab) {
+      if (tab === 'tex') {
+        document.getElementById('report-panel').style.display = 'none';
+        document.getElementById('tex-panel').style.display = 'block';
+        loadTex();
+      } else {
+        document.getElementById('tex-panel').style.display = 'none';
+        document.getElementById('report-panel').style.display = 'block';
+      }
+    }
+    async function copyTex() {
+      const txt = await loadTex();
+      await navigator.clipboard.writeText(txt);
+      alert('Copied main.tex to clipboard!');
+    }
+  </script>
+</body>
+</html>

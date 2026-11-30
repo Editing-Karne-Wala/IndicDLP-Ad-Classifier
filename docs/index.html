@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="viewport">
+<main id="stage">
+
+<!-- ================= SLIDE 1: TITLE HERO ================= -->
+<section class="slide active" id="s1">
+  <div class="hero-grid">
+    <div class="rise" style="--i:0;display:flex;flex-direction:column;gap:22px">
+      <div class="kicker" data-en="IDEAS-TIH · ISI KOLKATA · ARCHIVAL VISION" data-bn="IDEAS-TIH · আইএসআই কলকাতা · আর্কাইভাল ভিশন">IDEAS-TIH · ISI KOLKATA · ARCHIVAL VISION</div>
+      <h1 class="hero-title" style="font-size:58px" data-en="Preserving Bengali Historical Print: <em>Newspaper Layout Analysis and OCR</em>" data-bn="ঐতিহাসিক বাংলা মুদ্রণ সংরক্ষণ: <em>সংবাদপত্র লেআউট বিশ্লেষণ ও ওসিআর</em>">Preserving Bengali Historical Print: <em>Newspaper Layout Analysis and OCR</em></h1>
+      <p class="sub" style="font-size:25px" data-en="Student–Teacher Distillation for Advertisement Isolation &amp; Verified Bengali Editorial OCR on Historical Newsprint." data-bn="ঐতিহাসিক সংবাদপত্রে বিজ্ঞাপন পৃথকীকরণ ও নির্ভুল বাংলা পাঠোদ্ধারের জন্য স্টুডেন্ট–টিচার ডিস্টিলেশন কাঠামো।">
+        Student–Teacher Distillation for Advertisement Isolation &amp; Verified Bengali Editorial OCR on Historical Newsprint.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <span class="pill-btn active" data-en="1946 Jugantar Archive" data-bn="১৯৪৬ যুগান্তর আর্কাইভ">1946 Jugantar Archive</span>
+        <span class="pill-btn rose active" data-en="Ad vs. News Separation" data-bn="বিজ্ঞাপন ও সংবাদ পৃথকীকরণ">Ad vs. News Separation</span>
+        <span class="pill-btn mint active" data-en="Bengali Layout &amp; OCR" data-bn="বাংলা লেআউট ও ওসিআর">Bengali Layout &amp; OCR</span>
+      </div>
+      <div class="card sky" style="padding:18px 22px;margin-top:8px">
+        <div style="font:600 18px var(--ui);color:var(--ink)" data-en="Abhinav Dey - Intern" data-bn="অভিনব দে - ইন্টার্ন">Abhinav Dey - Intern</div>
+        <div style="font:600 15px var(--mono);color:var(--cobalt-d);margin-top:4px" data-en="Intern ID: IDEAS TIH/INTERN/2026/2323" data-bn="ইন্টার্ন আইডি: IDEAS TIH/INTERN/2026/2323">Intern ID: IDEAS TIH/INTERN/2026/2323</div>
+        <div style="font:500 16px var(--ui);color:var(--ink2);margin-top:6px" data-en="Supervision: Dr. Sujoy Kumar Biswas, Mr. Ritam Ghosh" data-bn="তত্ত্বাবধায়ক: ড. সুজয় কুমার বিশ্বাস, শ্রী ঋতম ঘোষ">Supervision: Dr. Sujoy Kumar Biswas, Mr. Ritam Ghosh</div>
+      </div>
+    </div>
+    <div class="hero-stack rise" style="--i:2">
+      <div class="broad-frame back"><img src="assets/img/raw_p001.jpg" alt="1946-01-01 Jugantar Front Page"></div>
+      <div class="broad-frame front"><img src="assets/img/ann_p005.jpg" alt="1946-01-01 Page 5 Verified Ad Isolation"></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span>IndicDLP 1946 Archival Pipeline</span><span>Press B · বাংলা / EN toggle</span></div>
+  <aside class="notes"><p>Open with the visual contrast: raw degraded 1946 Jugantar broadsheet newsprint on the left versus automated ad isolation on Page 5. Emphasize the twin archival mandate: isolating commercial clutter cleanly while extracting searchable Bengali editorial text.</p></aside>
+</section>
+
+<!-- ================= SLIDE 2: 3-STAGE NARRATIVE ARC ================= -->
+<section class="slide" id="s2">
+  <div class="hdr">
+    <div>
+      <div class="kicker" data-en="NARRATIVE ROADMAP" data-bn="গবেষণার ধারাবাহিকতা">NARRATIVE ROADMAP</div>
+      <h2 data-en="How a Broken Archival Pipeline Became Searchable Order" data-bn="বিশৃঙ্খল আর্কাইভ থেকে সুবিন্যস্ত ও অনুসন্ধানযোগ্য কাঠামো">How a Broken Archival Pipeline Became Searchable Order</h2>
+      <p class="sub" data-en="Like problem-solving in Cast Away, every breakthrough came from confronting where standard models collapsed on fragile 1946 broadsheets." data-bn="বাস্তব সমস্যার মুখোমুখি হয়েই প্রতিটি সমাধান এসেছে, পুরনো সংবাদপত্রের জটিল বিন্যাস যেখানে প্রচলিত মডেলগুলো ভেঙে পড়েছিল।">Like problem-solving in <i>Cast Away</i>, every breakthrough came from confronting where standard models collapsed on fragile 1946 broadsheets.</p>
+    </div>
+    <span class="snum-badge">02 / 15</span>
+  </div>
+  <div class="grid-3">
+    <div class="card sky rise" style="--i:1">
+      <div class="card-accent"></div>
+      <span class="tag" data-en="STAGE 01 · THE QUEST" data-bn="ধাপ ০১ · লক্ষ্য ও কাঠামো">STAGE 01 · THE QUEST</span>
+      <h3 data-en="Structure &amp; Distill" data-bn="কাঠামো ও ডিস্টিলেশন">Structure &amp; Distill</h3>
+      <ul class="clean">
+        <li><b>Mandate:</b> Turn unstructured 1946 microfilms into queryable headlines, articles &amp; separated ads.</li>
+        <li><b>Prior-Work Gap:</b> Commercial suites like <b>Sarvam</b> are closed-source black boxes unsuitable for tunable research.</li>
+        <li><b>Student–Teacher Idea:</b> Distill heavy <b>IndicDLP YOLOv10x</b> + <b>Gemini</b> teachers into compact offline CNN students.</li>
+      </ul>
+    </div>
+    <div class="card rose rise" style="--i:2">
+      <div class="card-accent rose"></div>
+      <span class="tag rose" data-en="STAGE 02 · THE CRISIS" data-bn="ধাপ ০২ · সংকট ও সীমাবদ্ধতা">STAGE 02 · THE CRISIS</span>
+      <h3 data-en="When Models Broke" data-bn="যেখানে মডেল ভেঙে পড়ল">When Models Broke</h3>
+      <ul class="clean rose">
+        <li><b>42-Class Overload:</b> IndicDLP emitted <b>2,508 ads (30.4%)</b> inside our 100 editorial pages, stalling OCR.</li>
+        <li><b>API Quota Exhaustion:</b> Free Gemini keys hit 15 RPM caps; pulp fade crippled naive OCR.</li>
+        <li><b>98% Naive Illusion:</b> Early CNNs scored high on clean crops yet flagged framed war bulletins as ads!</li>
+      </ul>
+    </div>
+    <div class="card mint rise" style="--i:3">
+      <div class="card-accent mint"></div>
+      <span class="tag mint" data-en="STAGE 03 · BREAKTHROUGH" data-bn="ধাপ ০৩ · কার্যকর সমাধান">STAGE 03 · BREAKTHROUGH</span>
+      <h3 data-en="Hardened &amp; Gated" data-bn="হার্ডেন্ড ডেটা ও স্ট্রাকচারাল গেট">Hardened &amp; Gated</h3>
+      <ul class="clean mint">
+        <li><b>Hard Mining:</b> Mined <b>68,043 crops</b> across 700 unseen scans with <b>224×224 letterbox padding</b>.</li>
+        <li><b>Student Win:</b> <b>ResNet-18</b> reached <b>85.01% test acc</b> and cut editorial false alarms by <b>27.1%</b>.</li>
+        <li><b>Live Scale:</b> <b>367 ads isolated</b> &amp; <b>2,247 editorial boxes protected</b> across 30 scans + <b>99.25%</b> OCR.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Archival Narrative · Setup → Breakdown → Solution</span><span>Press → to advance</span></div>
+</section>
+
+<!-- ================= SLIDE 3: STUDENT-TEACHER DISTILLATION & SARVAM ================= -->
+<section class="slide" id="s3">
+  <div class="hdr">
+    <div>
+      <div class="kicker" data-en="STAGE 01 · PRIOR WORK &amp; ARCHITECTURE" data-bn="ধাপ ০১ · পূর্ববর্তী কাজ ও ডিস্টিলেশন">STAGE 01 · PRIOR WORK &amp; ARCHITECTURE</div>
+      <h2 data-en="Why Open Student–Teacher Distillation Beats Black-Box APIs" data-bn="ক্লোজড-সোর্স এপিআই-এর বদলে ওপেন স্টুডেন্ট–টিচার মডেল কেন">Why Open Student–Teacher Distillation Beats Black-Box APIs</h2>
+    </div>
+    <span class="snum-badge">03 / 15</span>
+  </div>
+  <div class="fig-card rise" style="--i:1;height:470px;margin-bottom:20px">
+    <img src="assets/img/fig_student_teacher.png" alt="Student-Teacher Distillation Diagram">
+  </div>
+  <div class="grid-3" style="flex:0 0 auto">
+    <div class="card rose rise" style="--i:2;padding:18px 22px">
+      <span class="tag rose">Closed Commercial (Sarvam)</span>
+      <p style="font-size:18px;color:var(--ink2);line-height:1.4">Commercial document APIs like <b>Sarvam</b> are closed-source black boxes: researchers cannot inspect weights, control failure thresholds on 1946 print bleed, or remove external quota lock-in.</p>
+    </div>
+    <div class="card amber rise" style="--i:3;padding:18px 22px">
+      <span class="tag amber">Heavy Open Teachers</span>
+      <p style="font-size:18px;color:var(--ink2);line-height:1.4"><b>IndicDLP YOLOv10x</b> (42 classes) + <b>Gemini 2.5 Flash</b> yield strong pseudo-supervision but hit GPU memory overhead and strict cloud RPM/rate caps across thousands of scans.</p>
+    </div>
+    <div class="card mint rise" style="--i:4;padding:18px 22px">
+      <span class="tag mint">Distilled Local Students</span>
+      <p style="font-size:18px;color:var(--ink2);line-height:1.4">Transferring Teacher knowledge into compact <b>ResNet-18 / Modified LeNet-5</b> + local <b>EasyOCR fallback</b> delivers inspectable, offline, ~4.85s/page archival inference.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 4: WHEN PIPELINES BREAK ================= -->
+<section class="slide" id="s4">
+  <div class="hdr">
+    <div>
+      <div class="kicker rose" data-en="STAGE 02 · FAILURE MODES" data-bn="ধাপ ০২ · মডেলের ব্যর্থতার কারণ">STAGE 02 · FAILURE MODES</div>
+      <h2 data-en="Three Failure Modes Exposed by 1946 Newsprint" data-bn="১৯৪৬ সালের সংবাদপত্রে উন্মোচিত তিনটি জটিল সমস্যা">Three Failure Modes Exposed by 1946 Newsprint</h2>
+    </div>
+    <span class="snum-badge">04 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:1.05fr .95fr">
+    <div class="fig-card rise" style="--i:1"><img src="assets/img/fig_problem_traps.png" alt="Bordered news traps and distortion failures"></div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card rose rise" style="--i:2">
+        <div class="stat-n rose" data-count="2508" data-fmt="int">0</div>
+        <div class="stat-l">AD REGIONS MIXED INTO 100 EDITORIAL PAGES (30.4% OF 8,258 BOXES)</div>
+        <p style="font-size:18px;color:var(--ink2);margin-top:8px">42-class IndicDLP detectors spilled thousands of classifieds and tonic ads into news queues, forcing manual deletion in Label Studio before OCR.</p>
+      </div>
+      <div class="card amber rise" style="--i:3">
+        <h3 style="color:var(--amber)">2. Degraded Pulp + 429 API Quotas</h3>
+        <p style="font-size:18px;color:var(--ink2);margin-top:6px">Skewed broadsheet creases, faded ink, and double-column bleeds stalled free Gemini Vision tiers (429 rate limits), leaving residual 0.75% blank/noisy fallback crops.</p>
+      </div>
+      <div class="card sky rise" style="--i:4">
+        <h3 style="color:var(--cobalt)">3. Framed News Bulletins Fool Naive CNNs</h3>
+        <p style="font-size:18px;color:var(--ink2);margin-top:6px">Rule-bordered Reuters cables &amp; shipping schedules mimic display-ad geometry, causing clean-crop (~98%) classifiers to suffer heavy false positives on full pages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 5: HARD-NEGATIVE MINING & INTERACTIVE LETTERBOX ================= -->
+<section class="slide" id="s5">
+  <div class="hdr">
+    <div>
+      <div class="kicker mint" data-en="STAGE 03 · MODULE 1, HARDENED DATA" data-bn="ধাপ ০৩ · মডিউল ১, হার্ডেন্ড ডেটাসেট ও লেটারবক্সিং">STAGE 03 · MODULE 1, HARDENED DATA</div>
+      <h2 data-en="68,043 Hardened Crops &amp; Stroke-Safe 224×224 Letterbox Padding" data-bn="৬৮,০৪৩টি হার্ডেন্ড ক্রপ ও ২২৪×২২৪ অ্যাসপেক্ট-সংরক্ষিত প্যাডিং">68,043 Hardened Crops &amp; Stroke-Safe 224×224 Letterbox Padding</h2>
+    </div>
+    <span class="snum-badge">05 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:.92fr 1.08fr">
+    <div class="card sky rise" style="--i:1;justify-content:space-between">
+      <div>
+        <span class="tag">Corpus Engineering (700 Unseen Scans)</span>
+        <div class="stat-n" data-count="68043" data-fmt="int">0</div>
+        <div class="stat-l">TOTAL VERIFIED CROPS (SEED=42 · 80 / 10 / 10 SPLIT)</div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="hbar"><div class="hb-top"><span>Commercial Ads (Positives)</span><span class="val">30,405</span></div><div class="trk"><div class="fill" data-w="44.7"></div></div></div>
+        <div class="hbar mint"><div class="hb-top"><span>Hard Bordered News Traps</span><span class="val">~28,285</span></div><div class="trk"><div class="fill" data-w="41.6"></div></div></div>
+        <div class="hbar rose"><div class="hb-top"><span>Tall Column Guards (H/W ≥ 4.5)</span><span class="val">~1,262</span></div><div class="trk"><div class="fill" data-w="6.0"></div></div></div>
+        <div class="hbar slate"><div class="hb-top"><span>Standard Baseline Editorial</span><span class="val">~8,091</span></div><div class="trk"><div class="fill" data-w="11.9"></div></div></div>
+      </div>
+      <p style="font-size:17px;color:var(--ink2);margin-top:8px"><b>37,638 non-ad</b> crops explicitly include framed notices and slender tall columns so Students learn typography rather than border rules alone.</p>
+    </div>
+
+    <div class="card rise" style="--i:2">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <span class="tag mint" style="margin-bottom:4px">Interactive Transform Lab</span>
+          <h3>Live Crop Resizer (224×224 Input Tensor)</h3>
+        </div>
+        <div id="lbx-mode-btns" style="display:flex;gap:8px">
+          <button class="pill-btn rose" data-mode="stretch" onclick="setCropMode('stretch')">Squashed Warp</button>
+          <button class="pill-btn active" data-mode="pad" onclick="setCropMode('pad')">Letterbox Pad (Ours)</button>
+        </div>
+      </div>
+      <div class="lbx-demo">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="lbx-box"><div id="lbx-sq-wide" class="lbx-square pad"><img src="assets/img/crop_news_wide.jpg" alt="Wide 1946 Bengali headline"></div></div>
+          <span style="font:600 14px var(--mono);color:var(--ink2)">Wide Headline Strip (H/W ≪ 1)</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="lbx-box"><div id="lbx-sq-tall" class="lbx-square pad"><img src="assets/img/crop_tall_col.jpg" alt="Tall 1946 Bengali column"></div></div>
+          <span style="font:600 14px var(--mono);color:var(--ink2)">Slender Editorial Column (H/W ≫ 1)</span>
+        </div>
+      </div>
+      <div id="lbx-status" class="card mint" style="padding:14px 18px;margin-top:16px;font-size:17px">
+        <b style="color:var(--emerald)">Aspect-Preserving Letterbox ON:</b> Bicubic thumbnail + white symmetric pad (fill=255) keeps stroke proportions intact!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 6: EVALUATION PROTOCOL & STUDENT MODELS ================= -->
+<section class="slide" id="s6">
+  <div class="hdr">
+    <div>
+      <div class="kicker" data-en="STAGE 03 · MODULE 2, TRAINING PROTOCOL" data-bn="ধাপ ০৩ · মডিউল ২, প্রশিক্ষণ ও মূল্যায়ন নীতি">STAGE 03 · MODULE 2, TRAINING PROTOCOL</div>
+      <h2 data-en="Zero-Leakage Evaluation Tuning &amp; Distilled Student Architectures" data-bn="নির্ভরযোগ্য মূল্যায়ন বিভাজন ও ডিস্টিল্ড স্টুডেন্ট মডেল">Zero-Leakage Evaluation Tuning &amp; Distilled Student Architectures</h2>
+    </div>
+    <span class="snum-badge">06 / 15</span>
+  </div>
+  <div class="card rise" style="--i:1;padding:18px 24px;margin-bottom:22px;flex:0 0 auto">
+    <div style="display:flex;height:52px;border-radius:12px;overflow:hidden;font:600 17px var(--mono);color:#fff">
+      <div style="width:80%;background:var(--cobalt);display:flex;align-items:center;padding:0 20px">TRAIN (80%) · 54,434 Crops (Weights Only)</div>
+      <div style="width:10%;background:var(--amber);display:flex;align-items:center;justify-content:center">EVAL 10%</div>
+      <div style="width:10%;background:var(--emerald);display:flex;align-items:center;justify-content:center">TEST 10%</div>
+    </div>
+    <div class="grid-3" style="margin-top:14px;gap:18px">
+      <div style="font-size:17px;color:var(--ink2)"><b>Training (54,434):</b> AdamW + AMP FP16, horizontal flip, ±3° micro-rotation mimicking skew.</div>
+      <div style="font-size:17px;color:var(--ink2)"><b>Evaluation (6,803):</b> All hyperparameter choices (lr, w<sub>ad</sub>=1.238, gate thresholds) locked solely on Evaluation.</div>
+      <div style="font-size:17px;color:var(--ink2)"><b>Frozen Test (6,806):</b> Evaluated exactly once after locking parameters, zero threshold leakage.</div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card rise" style="--i:2">
+      <span class="tag">Compact Baseline Student</span>
+      <h3>Modified LeNet-5</h3>
+      <ul class="clean">
+        <li><b>Backbone:</b> 3× Conv-BatchNorm-ReLU-MaxPool blocks (32→64→128) + 7×7 AdaptiveAvgPool.</li>
+        <li><b>Classifier Head:</b> Flatten → FC(256) → Dropout(0.4) → 2 classes.</li>
+        <li><b>Hyperparameters:</b> lr = 3×10⁻⁴, CosineAnnealingLR(T<sub>max</sub>=4), CrossEntropy(w<sub>ad</sub>=1.238).</li>
+        <li><b>Role:</b> Fast classical CNN sanity check (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/checkpoints/hardened_best_lenet.pt" target="_blank" rel="noopener" title="Open checkpoints/hardened_best_lenet.pt on GitHub"><code>hardened_best_lenet.pt</code></a>).</li>
+      </ul>
+    </div>
+    <div class="card sky rise" style="--i:3;border-color:var(--cobalt)">
+      <span class="tag active" style="background:var(--cobalt);color:#fff">Selected Production Student</span>
+      <h3 style="color:var(--cobalt-d)">ResNet-18 (Residual Archival Filter)</h3>
+      <ul class="clean">
+        <li><b>Backbone:</b> ImageNet-pretrained ResNet-18 residual blocks tuned across historical ink textures.</li>
+        <li><b>Classifier Head:</b> FC → Dropout(0.3) → Linear(512 → 2), best checkpoint at <b>Evaluation F1 = 0.8505</b>.</li>
+        <li><b>Why over heavier VGGNet:</b> Residual skip connections converge cleanly with far fewer parameters and ~4.85s/page speed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 7: STRUCTURAL CONTEXT & GATES ================= -->
+<section class="slide" id="s7">
+  <div class="hdr">
+    <div>
+      <div class="kicker mint" data-en="STAGE 03 · HYBRID VISION + GEOMETRY" data-bn="ধাপ ০৩ · জ্যামিতিক ও স্ট্রাকচারাল ফিল্টারিং">STAGE 03 · HYBRID VISION + GEOMETRY</div>
+      <h2 data-en="Fusing Student Probabilities with Structural Broadsheet Gates" data-bn="সিএনএন সম্ভাবনার সাথে ব্রডশিট জ্যামিতিক গেটের সমন্বয়">Fusing Student Probabilities with Structural Broadsheet Gates</h2>
+    </div>
+    <span class="snum-badge">07 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:1.05fr .95fr">
+    <div class="fig-card rise" style="--i:1"><img src="assets/img/fig_methodology_pipeline.png" alt="Full End-to-End Pipeline"></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card sky rise" style="--i:2;padding:18px 22px">
+        <span class="tag">Lightweight Feature Telemetry</span>
+        <p style="font-size:18px;color:var(--ink2)">For each candidate YOLO box, we log Otsu inked-margin symmetry <b>γ</b>, Shannon foreground entropy <b>H</b>, EasyOCR <b>typo_density</b>, and <b>char_count</b> alongside ResNet-18 confidence <i>p</i><sub>ad</sub>.</p>
+      </div>
+      <div class="card rise" style="--i:3;padding:16px 20px"><b>1. Editorial Taxonomy Shield</b><br><span style="font-size:17px;color:var(--ink2)">Explicitly skips <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open taxonomy filter in src/evaluate_scans.py"><code>headline</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open taxonomy filter in src/evaluate_scans.py"><code>sub-headline</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open taxonomy filter in src/evaluate_scans.py"><code>title</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open taxonomy filter in src/evaluate_scans.py"><code>caption</code></a>, and <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open taxonomy filter in src/evaluate_scans.py"><code>folio</code></a> tags before classification.</span></div>
+      <div class="card rise" style="--i:4;padding:16px 20px"><b>2. Front-Page Masthead Shield</b><br><span style="font-size:17px;color:var(--ink2)">Locks banner zone safe: <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open masthead shield in src/evaluate_scans.py"><code>y1 &lt; 0.18·H</code></a> (Page 1) and <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open masthead shield in src/evaluate_scans.py"><code>y1 &lt; 0.055·H</code></a> (interior pages).</span></div>
+      <div class="card rise" style="--i:5;padding:16px 20px"><b>3. Portrait–Caption &amp; Skinny-Column Guards</b><br><span style="font-size:17px;color:var(--ink2)">Rejects ad calls on slender tall strips (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open skinny-column guard in src/evaluate_scans.py"><code>bw&lt;300, bh&gt;450</code></a>) and enforces <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open portrait guard in src/evaluate_scans.py"><code>p ≥ 0.85, chars ≥ 10</code></a> on portraits and <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open paragraph gate in src/evaluate_scans.py"><code>p ≥ 0.88</code></a> on paragraphs.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 8: QUANTITATIVE BENCHMARK WIN ================= -->
+<section class="slide" id="s8">
+  <div class="hdr">
+    <div>
+      <div class="kicker mint" data-en="STAGE 03 · BENCHMARK EVALUATION (6,806 TEST CROPS)" data-bn="ধাপ ০৩ · পরীক্ষাগার ফলাফল (৬,৮০৬টি ক্রপ)">STAGE 03 · BENCHMARK EVALUATION (6,806 TEST CROPS)</div>
+      <h2 data-en="ResNet-18 Reaches 85.01% Accuracy &amp; Cuts False Alarms by 27.1%" data-bn="ResNet-18 অর্জন করেছে ৮৫.০১% নির্ভুলতা ও ২৭.১% কম ভ্রান্ত সতর্কতা">ResNet-18 Reaches 85.01% Accuracy &amp; Cuts False Alarms by 27.1%</h2>
+    </div>
+    <span class="snum-badge">08 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:1.24fr .76fr;gap:22px">
+    <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+      <div class="fig-card rise" style="--i:1;padding:12px;flex:1;min-height:0">
+        <img src="assets/img/fig3_training_and_benchmark.png" alt="Evaluation F1 Trajectories, Held-Out Test Split Metrics, and Editorial False Positives">
+      </div>
+      <div class="card rise" style="--i:2;padding:14px 18px;flex:0 0 auto">
+        <table class="tbl" style="font-size:15.5px">
+          <thead>
+            <tr><th>Student Model</th><th>Eval Acc / F1</th><th>Test Acc</th><th>Precision</th><th>Recall</th><th>Test F1</th><th>ROC-AUC</th><th>Editorial FP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Modified LeNet-5</td><td>83.18% / 0.8290</td><td>82.41%</td><td>75.47%</td><td><b>89.84%</b></td><td>0.8203</td><td>0.9130</td><td style="color:var(--rose);font-weight:700">888</td></tr>
+            <tr class="tot"><td>ResNet-18 (Selected)</td><td>85.93% / 0.8505</td><td>85.01%</td><td>80.48%</td><td>87.73%</td><td>0.8395</td><td>0.9334</td><td style="color:var(--emerald)">647 (-27.1%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="grid-2" style="grid-template-columns:1fr 1fr;gap:14px;flex:0 0 auto">
+        <div class="card sky rise" style="--i:2;padding:18px 20px">
+          <div class="stat-n" style="font-size:42px" data-count="85.01" data-dec="2" data-suffix="%">0%</div>
+          <div class="stat-l" style="font-size:13px">TEST ACCURACY (6,806 CROPS)</div>
+        </div>
+        <div class="card mint rise" style="--i:3;padding:18px 20px">
+          <div class="stat-n mint" style="font-size:42px" data-count="0.9334" data-dec="4">0</div>
+          <div class="stat-l" style="font-size:13px">ROC-AUC SCORE</div>
+        </div>
+        <div class="card mint rise" style="--i:4;padding:18px 20px">
+          <div class="stat-n mint" style="font-size:42px">-27.1%</div>
+          <div class="stat-l" style="font-size:13px">FALSE POSITIVES (888 → 647)</div>
+        </div>
+        <div class="card sky rise" style="--i:5;padding:18px 20px">
+          <div class="stat-n" style="font-size:42px" data-count="87.73" data-dec="2" data-suffix="%">0%</div>
+          <div class="stat-l" style="font-size:13px">RESNET-18 AD RECALL</div>
+        </div>
+      </div>
+      <div class="card rise" style="--i:6;flex:1;padding:18px 20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+          <span class="tag" style="margin:0">Interactive Gate Simulator</span>
+          <div id="gate-presets" style="display:flex;gap:6px">
+            <button class="pill-btn" style="padding:6px 12px;font-size:13px" data-tau="0.50" onclick="setGatePreset('0.50')">0.50</button>
+            <button class="pill-btn" style="padding:6px 12px;font-size:13px" data-tau="0.70" onclick="setGatePreset('0.70')">0.70</button>
+            <button class="pill-btn active" style="padding:6px 12px;font-size:13px" data-tau="0.85" onclick="setGatePreset('0.85')">Production</button>
+          </div>
+        </div>
+        <div id="gate-sim-out">
+          <div style="font:700 16px var(--mono);color:var(--cobalt);margin-bottom:4px">Production Default (0.70 base + 0.85/0.88 Shields)</div>
+          <div style="font-size:16px;color:var(--ink2);line-height:1.38">Portraits require char_count ≥ 10 &amp; p ≥ 0.85; boxed paragraphs require p ≥ 0.88; masthead &amp; tall columns locked safe.</div>
+          <div style="margin-top:8px;display:inline-block;padding:4px 12px;border-radius:8px;background:var(--mint);color:var(--emerald);font:600 13px var(--mono)">Verified: 367 Ads · 2,247 News Protected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 9: INTERACTIVE BROADSHEET ZOOM INSPECTOR ================= -->
+<section class="slide" id="s9">
+  <div class="hdr" style="margin-bottom:14px">
+    <div>
+      <div class="kicker mint" data-en="STAGE 03 · INTERACTIVE LIVE SCAN INSPECTOR" data-bn="ধাপ ০৩ · লাইভ ব্রডশিট জুম ও ডিটেকশন ইন্সপেক্টর">STAGE 03 · INTERACTIVE LIVE SCAN INSPECTOR</div>
+      <h2 data-en="Inspect Real Gated Predictions on 1946 Jugantar Scans" data-bn="১৯৪৬ সালের আসল স্ক্যানে বিজ্ঞাপন ও সংবাদ অঞ্চলের সরাসরি বিশ্লেষণ">Inspect Real Gated Predictions on 1946 <i>Jugantar</i> Scans</h2>
+    </div>
+    <div id="insp-page-btns" style="display:flex;gap:8px;align-items:center">
+      <button class="pill-btn active" data-pg="p001_test" onclick="switchInspPage('p001_test')">Jan 01 · Page 1</button>
+      <button class="pill-btn" data-pg="p005_test" onclick="switchInspPage('p005_test')">Jan 01 · Page 5</button>
+    </div>
+  </div>
+  <div class="insp-grid">
+    <div class="insp-thumb-wrap">
+      <div class="insp-page" id="insp-page"></div>
+    </div>
+    <div class="insp-right">
+      <div class="insp-bar">
+        <button id="tog-ads" class="pill-btn rose active" style="padding:6px 12px;font-size:13px">Verified Ads</button>
+        <button id="tog-news" class="pill-btn mint active" style="padding:6px 12px;font-size:13px">Protected Editorial</button>
+        <button id="tog-tour" class="pill-btn active" style="padding:6px 12px;font-size:13px">Auto-Tour</button>
+        <span style="font:500 13px var(--mono);color:var(--mut)">Zoom <b id="insp-zv">×1.5</b></span>
+        <input id="insp-zoom" type="range" min="1.0" max="2.6" step="0.1" value="1.45" style="width:95px">
+        <span style="font:500 13px var(--mono);color:var(--mut)">Gate τ <b id="insp-tv">0.70</b></span>
+        <input id="insp-thr" type="range" min="0.70" max="0.99" step="0.01" value="0.70" style="width:95px">
+        <span id="insp-count" style="margin-left:auto;font:600 13px var(--mono);color:var(--cobalt)">Loading...</span>
+      </div>
+      <div class="insp-viewport" id="insp-vp">
+        <div id="insp-canvas"></div>
+      </div>
+      <div class="insp-readout" id="insp-readout">Hover the full page thumbnail on the left (or pause Auto-Tour) to inspect exact bounding boxes, Student probabilities &amp; structural telemetry.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 10: 30-PAGE FULL BROADSHEET AUDIT ================= -->
+<section class="slide" id="s10">
+  <div class="hdr">
+    <div>
+      <div class="kicker mint" data-en="UNSEEN GENERALIZATION · 30 FULL BROADSHEETS" data-bn="অদেখা ৩০টি পূর্ণ ব্রডশিটে সাধারণীকরণ পরীক্ষা">UNSEEN GENERALIZATION · 30 FULL BROADSHEETS</div>
+      <h2 data-en="Unseen Validation Across 3 Test Subsets: 367 Ads &amp; 2,247 News Protected" data-bn="তিনটি অদেখা সেটে ৩৬৭টি বিজ্ঞাপন পৃথকীকরণ ও ২,২৪৭টি সংবাদ সুরক্ষিত">Unseen Validation Across 3 Test Subsets: 367 Ads &amp; 2,247 News Protected</h2>
+    </div>
+    <span class="snum-badge">10 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:1.08fr .92fr">
+    <div class="fig-card rise" style="--i:1"><img src="assets/img/fig4_real_world_broadsheets.png" alt="Real world broadsheet detections"></div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card rise" style="--i:2">
+        <h3>Full-Page Unseen Audit (ResNet-18 + Structural Gating)</h3>
+        <table class="tbl" style="margin-top:12px">
+          <thead><tr><th>Subset</th><th>Pages</th><th>Verified Ads</th><th>Protected News</th><th>Runtime</th></tr></thead>
+          <tbody>
+            <tr><td><b>test1</b></td><td>10</td><td style="color:var(--rose);font-weight:700">136</td><td style="color:var(--emerald);font-weight:700">739</td><td>48.94 s</td></tr>
+            <tr><td><b>test5</b></td><td>10</td><td style="color:var(--rose);font-weight:700">113</td><td style="color:var(--emerald);font-weight:700">764</td><td>50.11 s</td></tr>
+            <tr><td><b>test6</b></td><td>10</td><td style="color:var(--rose);font-weight:700">118</td><td style="color:var(--emerald);font-weight:700">744</td><td>46.44 s</td></tr>
+            <tr class="tot"><td>TOTAL</td><td>30</td><td>367</td><td>2,247</td><td>145.49 s (~4.85s/pg)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card mint rise" style="--i:3">
+        <span class="tag mint">Why Structural Gating Matters at Page Scale</span>
+        <p style="font-size:18px;color:var(--ink2);line-height:1.45;margin-top:6px">Across 30 unseen broadsheets spanning dense classifieds (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test1" target="_blank" rel="noopener" title="Open test1 annotated scans on GitHub"><code>test1</code></a>) and heavy news prose (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test5" target="_blank" rel="noopener" title="Open test5 annotated scans on GitHub"><code>test5</code></a>/<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/annotated_scans/test6" target="_blank" rel="noopener" title="Open test6 annotated scans on GitHub"><code>test6</code></a>), the distilled Student preserved <b>86.0%</b> of detected layout blocks as safe editorial prose while completing inference locally in <b>~4.85 seconds per scan</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 11: FUTURE WORK · DEEP STUDENTS & 3D VESUVIUS GRAPH ================= -->
+<section class="slide" id="s11">
+  <div class="hdr">
+    <div>
+      <div class="kicker indigo" data-en="FUTURE ROADMAP · SCALING &amp; VIRTUAL UNWRAPPING" data-bn="ভবিষ্যৎ পরিকল্পনা · বৃহৎ ডেটা ও ৩ডি গ্রাফ আনর্যাপিং">FUTURE ROADMAP · SCALING &amp; VIRTUAL UNWRAPPING</div>
+      <h2 data-en="Next Frontier: Larger Crop Corpora &amp; 3D Graph Virtual Unwrapping" data-bn="আগামী লক্ষ্য: গভীর স্টুডেন্ট মডেল এবং ৩ডি গাণিতিক গ্রাফ আনর্যাপিং">Next Frontier: Larger Crop Corpora &amp; 3D Graph Virtual Unwrapping</h2>
+    </div>
+    <span class="snum-badge">11 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:1fr 1.05fr">
+    <div class="card sky rise" style="--i:1">
+      <span class="tag">Track A · Scaled Deep Student Distillation</span>
+      <h3>Stronger Local Models &amp; Self-Supervision</h3>
+      <ul class="clean">
+        <li><b>Scale Beyond 68k Crops:</b> Curate multi-decade Bengali &amp; English newspaper strips across damaged folds to train <b>ConvNeXt / ViT</b> Students.</li>
+        <li><b>Unified Ad + Bengali OCR:</b> Replace legacy CPU fallback with TrOCR / Bengali ViT reading directly inside restored layout crops (eliminating residual blanks).</li>
+        <li><b>Page-Number Issue Graph:</b> Auto-pair printed folio page numbers &amp; column continuations across multi-page editions for instant search jumps.</li>
+      </ul>
+    </div>
+    <div class="card indigo rise" style="--i:2">
+      <span class="tag indigo">Track B · The Vesuvius Problem</span>
+      <h3>3D Mathematical Graph Virtual Unwrapping</h3>
+      <svg viewBox="0 0 680 235" style="width:100%;height:220px;background:#fff;border-radius:12px;border:1px solid #c7d2fe;margin:8px 0 12px">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>
+        <path d="M35,170 Q105,45 180,150 T250,90" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="6,4"/>
+        <circle cx="35" cy="170" r="8" fill="#e11d48"/><circle cx="107" cy="95" r="8" fill="#4f46e5"/><circle cx="180" cy="150" r="8" fill="#4f46e5"/><circle cx="250" cy="90" r="8" fill="#059669"/>
+        <line x1="35" y1="170" x2="107" y2="95" stroke="#4f46e5" stroke-width="2.5"/><line x1="107" y1="95" x2="180" y2="150" stroke="#4f46e5" stroke-width="2.5"/><line x1="180" y1="150" x2="250" y2="90" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="38" y="210" font-family="Plex Mono" font-size="13.5" fill="#334155">Folded 3D Sheet G = (V, E)</text>
+        <line x1="278" y1="120" x2="388" y2="120" stroke="#4f46e5" stroke-width="4" marker-end="url(#ar)"/>
+        <text x="333" y="102" text-anchor="middle" font-family="Plex Mono" font-size="12" font-weight="600" fill="#4f46e5">Geodesic Flatten</text>
+        <rect x="415" y="42" width="230" height="145" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+        <line x1="435" y1="74" x2="625" y2="74" stroke="#059669" stroke-width="4"/><line x1="435" y1="104" x2="590" y2="104" stroke="#64748b" stroke-width="3"/><line x1="435" y1="130" x2="615" y2="130" stroke="#64748b" stroke-width="3"/><line x1="435" y1="156" x2="540" y2="156" stroke="#e11d48" stroke-width="3"/>
+        <text x="530" y="210" text-anchor="middle" font-family="Plex Mono" font-size="13.5" fill="#059669">Indexable Planar Broadsheet</text>
+      </svg>
+      <p style="font-size:17px;color:var(--ink2);line-height:1.4">Model creased/curled sheets as a 3D surface mesh <b>G = (V, E)</b> to flatten gutters virtually before layout OCR, extending Seales et al. (2016), <i>"From damage to discovery via virtual unwrapping: Reading the scroll from En-Gedi"</i>, <b>Science Advances</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 12: EPILOGUE / APPENDIX I: 5-CLASS TAXONOMY & PRUNING ================= -->
+<section class="slide" id="s12">
+  <div class="hdr">
+    <div>
+      <div class="kicker indigo" data-en="EPILOGUE · APPENDIX I: 100-PAGE EDITORIAL TAXONOMY" data-bn="উপসংহার পরিশিষ্ট ১ · ১০০ পৃষ্ঠার ৫-শ্রেণি ও অ্যানোটেশন কাঠামো">EPILOGUE · APPENDIX I: 100-PAGE EDITORIAL TAXONOMY</div>
+      <h2 data-en="Why We Collapsed 42 IndicDLP Classes Down to 5 Editorial Regions" data-bn="IndicDLP-এর ৪২টি শ্রেণি থেকে ৫টি মূল সংবাদ শ্রেণিতে রূপান্তর">Why We Collapsed 42 IndicDLP Classes Down to 5 Editorial Regions</h2>
+      <p class="sub" data-en="Companion 100-page curation sprint: stripping commercial clutter to build verified editorial benchmarks." data-bn="১০০ পৃষ্ঠার সহায়ক অ্যানোটেশন ধাপ: বিজ্ঞাপন বাদ দিয়ে নির্ভুল সংবাদ ডেটাবেস তৈরি।">Companion 100-page curation sprint: stripping commercial clutter to build verified editorial benchmarks.</p>
+    </div>
+    <span class="snum-badge">12 / 15</span>
+  </div>
+  <div class="grid-3" style="grid-template-columns:1fr 1fr 1.05fr">
+    <div class="card rose rise" style="--i:1">
+      <div class="card-accent rose"></div>
+      <span class="tag rose">Step 1 · Raw Over-Fragmentation</span>
+      <h3>42-Class Noise + Ad Spill</h3>
+      <div class="stat-n rose" data-count="8258" data-fmt="int" style="margin-top:8px">0</div>
+      <div class="stat-l">RAW INDICDLP YOLOV10X BOXES (100 PAGES)</div>
+      <ul class="clean rose" style="margin-top:16px">
+        <li><b>30.4% Ad Clutter:</b> <b>2,508 boxes</b> were classified/commercial advertisements mixed right beside news stories.</li>
+        <li><b>Manual Label Studio QA:</b> Audited across <b>10 batches × 10 pages</b>; deleted all ad polygons before OCR.</li>
+      </ul>
+    </div>
+    <div class="card sky rise" style="--i:2">
+      <div class="card-accent"></div>
+      <span class="tag">Step 2 · 5 Consolidated Classes</span>
+      <h3>5,750 Editorial Regions</h3>
+      <p style="font-size:17px;color:var(--ink2);margin:6px 0 12px">Mapped IndicDLP's 42 noisy layout labels onto <b>5 focused editorial primitives</b>:</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;background:#fff;padding:10px 14px;border-radius:10px;border:1px solid var(--sky-b)"><b>1. BodyText</b><span style="font:700 18px var(--mono);color:var(--cobalt)">3,974 (69.1%)</span></div>
+        <div style="display:flex;justify-content:space-between;background:#fff;padding:10px 14px;border-radius:10px;border:1px solid var(--rose-b)"><b>2. Headline</b><span style="font:700 18px var(--mono);color:var(--rose)">896 (15.6%)</span></div>
+        <div style="display:flex;justify-content:space-between;background:#fff;padding:10px 14px;border-radius:10px;border:1px solid var(--amber-b)"><b>3. Subtitle</b><span style="font:700 18px var(--mono);color:var(--amber)">735 (12.8%)</span></div>
+        <div style="display:flex;justify-content:space-between;background:#fff;padding:10px 14px;border-radius:10px;border:1px solid #c7d2fe"><b>4. Image &amp; 5. Caption</b><span style="font:700 18px var(--mono);color:var(--indigo)">84 + 61</span></div>
+      </div>
+    </div>
+    <div class="card mint rise" style="--i:3">
+      <div class="card-accent mint"></div>
+      <span class="tag mint">Executive Takeaway · Why Distill?</span>
+      <h3>Closing the Loop</h3>
+      <ul class="clean mint" style="margin-top:12px">
+        <li><b>The Bottleneck:</b> Deleting <b>2,508 ads</b> by hand on just 100 pages proved manual triage cannot scale to full historical newspaper runs.</li>
+        <li><b>Direct Bridge to Main Talk:</b> That exact curation bottleneck inspired our automated <b>ResNet-18 + Structural Gating</b> Student (Slides 3–10) to isolate ads cleanly beforehand!</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 13: EPILOGUE / APPENDIX II: HYBRID OCR PIPELINE & QA AUDIT ================= -->
+<section class="slide" id="s13">
+  <div class="hdr">
+    <div>
+      <div class="kicker indigo" data-en="EPILOGUE · APPENDIX II: DUAL-ENGINE OCR PIPELINE" data-bn="উপসংহার পরিশিষ্ট ২ · দ্বৈত বাংলা পাঠোদ্ধার পাইপলাইন ও নিরীক্ষা">EPILOGUE · APPENDIX II: DUAL-ENGINE OCR PIPELINE</div>
+      <h2 data-en="100-Page Hybrid OCR Pipeline: 5,707 Verified Transcriptions (99.25%)" data-bn="১০০ পৃষ্ঠার হাইব্রিড পাঠোদ্ধার পাইপলাইন: ৫,৭০৭টি নির্ভুল আউটপুট (৯৯.২৫%)">100-Page Hybrid OCR Pipeline: 5,707 Verified Transcriptions (99.25%)</h2>
+    </div>
+    <span class="snum-badge">13 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:.92fr 1.08fr">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card sky rise" style="--i:1">
+        <span class="tag">End-to-End 100-Page Execution Pipeline</span>
+        <ul class="clean" style="margin-top:10px;gap:12px">
+          <li><b>Stage A · Region Cropper:</b> Slice each verified Label Studio JSON box (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/src/auto_annotator.py" target="_blank" rel="noopener" title="Open region cropper in src/auto_annotator.py"><code>x, y, w, h</code></a>%) across all 100 scans into RGB cutouts.</li>
+          <li><b>Stage B · Primary Engine (Gemini 2.5 Flash):</b> Prompted strictly for verbatim UTF-8 Bengali transcription inside clean editorial crops.</li>
+          <li><b>Stage C · Quota Resilience (EasyOCR Bangla):</b> Automatic local GPU/CPU fallback triggered whenever <b>429 API quota</b> throttled cloud calls.</li>
+          <li><b>Stage D · UTF-8 JSON Packaging:</b> Re-attached text inside <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/tree/main/dataset/annotated_batches" target="_blank" rel="noopener" title="Open dataset/annotated_batches on GitHub"><code>1.json … 10.json</code></a> alongside original coordinates.</li>
+        </ul>
+      </div>
+      <div class="card amber rise" style="--i:2">
+        <span class="tag amber">Honest QA Audit (The Remaining 0.75%)</span>
+        <p style="font-size:18px;color:var(--ink2);line-height:1.42"><b>5,707 / 5,750 boxes (99.25%)</b> produced verified transcriptions, while <b>43 boxes (0.75%)</b> exited empty or severely garbled during fallback under pulp fade, highlighting the need for dedicated fine-tuned local Bengali Vision OCR.</p>
+      </div>
+    </div>
+    <div class="fig-card rise" style="--i:3;padding:20px;flex-direction:column;justify-content:center">
+      <img src="assets/img/fig5_100page_annotation_ocr.png" alt="100-Page Funnel and 5-Class Label Distribution">
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 14 (2ND LAST PAGE): EPILOGUE III, LIVE BENGALI OCR DEMO ================= -->
+<section class="slide" id="s14">
+  <div class="hdr" style="margin-bottom:14px">
+    <div>
+      <div class="kicker indigo" data-en="EPILOGUE · APPENDIX III: LIVE INTERACTIVE OCR PROOF" data-bn="উপসংহার পরিশিষ্ট ৩ · সরাসরি বাংলা পাঠোদ্ধার প্রমাণ">EPILOGUE · APPENDIX III: LIVE INTERACTIVE OCR PROOF</div>
+      <h2 data-en="Live Quick-Review: Verified 5-Class Transcriptions on Jan 01, 1946" data-bn="দ্রুত পর্যালোচনা: ১লা জানুয়ারি ১৯৪৬-এর যাচাইকৃত বাংলা পাঠোদ্ধার">Live Quick-Review: Verified 5-Class Transcriptions on Jan 01, 1946</h2>
+    </div>
+    <span class="snum-badge">14 / 15</span>
+  </div>
+  <div class="ocr-grid">
+    <div style="display:flex;align-items:center;justify-content:center;background:#f8fafc;border:1.5px solid var(--border);border-radius:16px;padding:10px">
+      <div class="ocr-page" id="ocr-page"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+      <div class="grid-4" style="gap:12px">
+        <div class="card sky" style="padding:12px 14px"><div class="stat-n" style="font-size:32px" data-count="8258" data-fmt="int">0</div><div class="stat-l" style="font-size:12px">RAW YOLO BOXES</div></div>
+        <div class="card rose" style="padding:12px 14px"><div class="stat-n rose" style="font-size:32px">-2,508</div><div class="stat-l" style="font-size:12px">PRUNED ADS (30.4%)</div></div>
+        <div class="card" style="padding:12px 14px"><div class="stat-n" style="font-size:32px" data-count="5750" data-fmt="int">0</div><div class="stat-l" style="font-size:12px">5-CLASS EDITORIAL</div></div>
+        <div class="card mint" style="padding:12px 14px"><div class="stat-n mint" style="font-size:32px" data-count="99.25" data-dec="2" data-suffix="%">0%</div><div class="stat-l" style="font-size:12px">OCR YIELD (5,707)</div></div>
+      </div>
+      <div class="card" style="padding:16px 20px;gap:12px;flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span id="ocr-lbl" class="tag indigo" style="margin:0">Headline · Click numbered boxes #1–#4 on scan</span>
+          <button class="pill-btn active" style="padding:6px 14px;font-size:13px" onclick="nextOcrRegion()">Next Region →</button>
+        </div>
+        <div class="ocr-crop-stage">
+          <div class="ocr-crop-img" id="ocr-crop-img"></div>
+          <div class="laser-scan" id="ocr-laser"></div>
+        </div>
+        <div class="ocr-text-box">
+          <div style="font:600 12px var(--mono);color:var(--mut);margin-bottom:4px">VERIFIED BENGALI UNICODE TRANSCRIPTION (JANUARY 1, 1946)</div>
+          <div class="ocr-bn-out" id="ocr-bn-out"></div>
+        </div>
+        <div class="ocr-text-box" style="background:var(--mint);border-color:var(--mint-b)">
+          <div style="font:600 12px var(--mono);color:var(--emerald);margin-bottom:4px">ENGLISH TRANSLATION</div>
+          <div class="ocr-en-out" id="ocr-en-out"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 15: OPEN ARTIFACTS, ACKNOWLEDGEMENTS & CONCLUSION ================= -->
+<section class="slide" id="s15">
+  <div class="hdr">
+    <div>
+      <div class="kicker" data-en="ARTIFACTS, ACKNOWLEDGEMENTS &amp; CONCLUSION" data-bn="উপসংহার, কৃতজ্ঞতা ও ওপেন সোর্স সংগ্রহশালা">ARTIFACTS, ACKNOWLEDGEMENTS &amp; CONCLUSION</div>
+      <h2 data-en="Open Reproducible Engineering &amp; Grateful Acknowledgements" data-bn="উন্মুক্ত গবেষণা সংগ্রহশালা ও কৃতজ্ঞতা স্বীকার">Open Reproducible Engineering &amp; Grateful Acknowledgements</h2>
+    </div>
+    <span class="snum-badge">15 / 15</span>
+  </div>
+  <div class="grid-2" style="grid-template-columns:1fr 1fr">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card sky rise" style="--i:1">
+        <span class="tag">Open-Source Repositories &amp; Artifacts</span>
+        <ul class="clean">
+          <li><b>Ad Classifier Repository:</b><br><a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier" target="_blank" rel="noopener" title="Open IndicDLP-Ad-Classifier on GitHub"><code>github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier</code></a><br><span style="font-size:16px;color:var(--mut)">Includes <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/train_benchmark.py" target="_blank" rel="noopener" title="Open src/train_benchmark.py"><code>train_benchmark.py</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/src/evaluate_scans.py" target="_blank" rel="noopener" title="Open src/evaluate_scans.py"><code>evaluate_scans.py</code></a>, <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/dataset_manifest.json" target="_blank" rel="noopener" title="Open dataset/dataset_manifest.json"><code>68,043 manifest</code></a> &amp; <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/tree/main/results/metrics" target="_blank" rel="noopener" title="Open results/metrics directory"><code>metrics JSONs</code></a>.</span></li>
+          <li><b>100-Page Editorial OCR Repository:</b><br><a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR" target="_blank" rel="noopener" title="Open IndicDLP-100Page-Annotation-OCR on GitHub"><code>github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR</code></a><br><span style="font-size:16px;color:var(--mut)">Includes <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/tree/main/dataset/annotated_batches" target="_blank" rel="noopener" title="Open dataset/annotated_batches"><code>curated Label Studio batches</code></a> (<a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/dataset/batch_summary.json" target="_blank" rel="noopener" title="Open dataset/batch_summary.json"><code>5,707 verified transcriptions</code></a>).</span></li>
+          <li><b>Technical Report &amp; Appendix:</b> <a class="code-link" href="https://editing-karne-wala.github.io/IndicDLP-Ad-Classifier/report/" target="_blank" rel="noopener" title="Open Technical Report on GitHub Pages"><code>editing-karne-wala.github.io/IndicDLP-Ad-Classifier/report/</code></a> (14-page Technical Report).</li>
+        </ul>
+      </div>
+      <div class="card mint rise" style="--i:2">
+        <span class="tag mint">Key Impact Summary</span>
+        <p style="font-size:18px;color:var(--ink2);line-height:1.45">Distilled open Students + structural gating convert unstructured 1946 newsprint into clean, indexable heritage data, protecting editorial prose while isolating advertisements at <b>~4.85s/page</b>.</p>
+      </div>
+    </div>
+    <div class="card rise" style="--i:3;background:linear-gradient(160deg,#ffffff,#f0f7ff);border-color:var(--sky-b)">
+      <span class="tag">Acknowledgements</span>
+      <h3>With Deep Gratitude</h3>
+      <ul class="clean" style="margin-top:14px;gap:14px">
+        <li><b>Dr. Sujoy Kumar Biswas:</b> For invaluable mentorship, technical direction, and supervision throughout the research internship.</li>
+        <li><b>Mr. Ritam Ghosh:</b> For archive coordination, sharing <a class="code-link" href="https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/dataset/interns.xlsx" target="_blank" rel="noopener" title="Open dataset/interns.xlsx on GitHub"><code>dataset/interns.xlsx</code></a>, thoughtful technical feedback, and continuous support.</li>
+        <li><b>IDEAS-TIH, Indian Statistical Institute, Kolkata:</b> For hosting and supporting this heritage document intelligence project.</li>
+        <li><b>AI4Bharat &amp; IndicDLP Authors:</b> For open-sourcing archival layout benchmarks and pretrained checkpoints.</li>
+        <li><b>National Digital Library of India (NDLI):</b> For preserving and making the 1946 <i>Jugantar</i> scans accessible, and fellow interns for collaborative annotation discussions.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Thank You · Questions &amp; Live Demo Welcome</span><span>End of Seminar Deck</span></div>
+</section>
+
+</main>
+</div>
+
+<div id="progress" style="width:7.7%"></div>
+<div id="laser"></div>
+
+<!-- HUD Floating Toolbar -->
+<nav id="toolbar">
+  <button id="btn-prev" title="Previous (←)">◀</button>
+  <span class="cnt" id="tb-cnt">1 / 15</span>
+  <button id="btn-next" title="Next (→ / Space)">▶</button>
+  <span class="sep"></span>
+  <button id="btn-lang" class="lang-btn" title="Toggle English / Bengali (B)">বাংলা / EN</button>
+  <button id="btn-replay" title="Replay animation (R)">↻ Replay</button>
+  <button id="btn-laser" title="Laser Pointer (L)">● Laser</button>
+  <button id="btn-ov" title="Overview (O)">⊞ Grid</button>
+  <button id="btn-notes" title="Speaker Notes (N)">✎ Notes</button>
+  <button id="btn-ev" title="Verified Sources (V)">✓ Data</button>
+  <button id="btn-fs" title="Fullscreen (F)">⛶</button>
+</nav>
+
+<!-- Slide Overview Modal -->
+<div class="overlay" id="ov-overlay">
+  <div class="ov-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Slide Overview (Click to Jump · Press O or Esc to Close)</h3>
+      <button id="ov-close" class="pill-btn">Close</button>
+    </div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+</div>
+
+<!-- Side Drawer for Notes / Evidence -->
+<aside id="drawer">
+  <h4 id="drawer-title">Notes</h4>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="assets/data.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

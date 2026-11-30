@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Overleaf-safe encoding, typography & layout ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.85in, top=0.9in, bottom=0.9in]{geometry}
+
+% --- Colors & modern callout boxes ---
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% --- Math, graphics, tables, lists & links ---
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=CobaltBlue,citecolor=EmeraldGreen,urlcolor=CobaltBlue]{hyperref}
+
+% --- Daylight Academic Color Palette ---
+\definecolor{CobaltBlue}{HTML}{1D4ED8}
+\definecolor{CobaltDeep}{HTML}{1E3A8A}
+\definecolor{SkyWash}{HTML}{EFF6FF}
+\definecolor{SkyBorder}{HTML}{BFDBFE}
+\definecolor{EmeraldGreen}{HTML}{059669}
+\definecolor{MintWash}{HTML}{ECFDF5}
+\definecolor{MintBorder}{HTML}{A7F3D0}
+\definecolor{CoralRose}{HTML}{E11D48}
+\definecolor{RoseWash}{HTML}{FFF1F2}
+\definecolor{WarmAmber}{HTML}{D97706}
+\definecolor{AmberWash}{HTML}{FFFBEB}
+\definecolor{InkDark}{HTML}{1E293B}
+\definecolor{SlateMuted}{HTML}{475569}
+\definecolor{RuleGrey}{HTML}{CBD5E1}
+
+% --- Spacing & Section Styling ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\baselinestretch}{1.15}
+
+\titleformat{\section}
+  {\Large\bfseries\color{CobaltDeep}}
+  {\textcolor{CoralRose}{\thesection}\hspace{0.55em}}
+  {0pt}
+  {}
+  [\vspace{2pt}{\color{CobaltBlue}\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{InkDark}}
+  {\textcolor{CobaltBlue}{\thesubsection}\hspace{0.5em}}
+  {0pt}
+  {}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\textcolor{SlateMuted}{ISI IDEAS Autumn Internship Report}}
+\fancyfoot[C]{\footnotesize\textcolor{SlateMuted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGrey}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Reusable Pretty Callout Styles ---
+\newtcolorbox{abstractbox}{
+  enhanced,
+  breakable,
+  colback=SkyWash,
+  colframe=SkyBorder,
+  borderline west={3.5pt}{0pt}{CobaltBlue},
+  boxrule=0.6pt,
+  arc=3pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt
+}
+
+\newtcolorbox{highlightbox}[2]{
+  enhanced,
+  breakable,
+  colback=#1,
+  colframe=#2,
+  borderline west={3pt}{0pt}{#2},
+  boxrule=0.5pt,
+  arc=3pt,
+  left=9pt, right=9pt, top=7pt, bottom=7pt
+}
+
+\newtcolorbox{figureframe}{
+  enhanced,
+  colback=white,
+  colframe=RuleGrey,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=4pt, right=4pt, top=4pt, bottom=4pt
+}
+
+\begin{document}
+\color{InkDark}
+
+% ==============================================================================
+% FORMAL COVER PAGE (Rajdip-style structure + Colorful Daylight Theme)
+% ==============================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tcolorbox}[
+    enhanced,
+    height=\textheight,
+    colback=SkyWash,
+    colframe=CobaltBlue,
+    borderline north={5pt}{0pt}{CobaltBlue},
+    borderline south={3pt}{0pt}{CoralRose},
+    boxrule=0.8pt,
+    arc=4pt,
+    left=22pt, right=22pt, top=28pt, bottom=24pt
+  ]
+    \centering
+    {\small\bfseries\textcolor{CobaltBlue}{AUTUMN INTERNSHIP PROJECT REPORT}}\\[28pt]
+
+    {\Huge\bfseries\textcolor{InkDark}{Preserving Bengali Historical Print:\\[6pt]Newspaper Layout Analysis and OCR}}\\[14pt]
+    {\Large\textcolor{SlateMuted}{Advertisement Detection, Hard-Negative CNN Benchmark, and\\[4pt]100-Page \textit{Jugantar} (1946) Annotation Pipeline}}\\[18pt]
+
+    \textcolor{CoralRose}{\rule{0.35\linewidth}{2pt}}\\[18pt]
+
+    {\normalsize\itshape\textcolor{SlateMuted}{Individual component: Hardened Ad vs.\ Editorial CNN Evaluation Benchmark, Full-Page Structural Gating, and the 100-Page January 1946 Layout \& Bengali OCR Corpus}}\\[36pt]
+
+    \begin{tcolorbox}[
+      enhanced,
+      colback=white,
+      colframe=SkyBorder,
+      boxrule=0.7pt,
+      arc=3pt,
+      left=14pt, right=14pt, top=12pt, bottom=12pt,
+      width=0.92\linewidth
+    ]
+      \renewcommand{\arraystretch}{1.45}
+      \begin{tabular}{@{}p{0.34\linewidth}p{0.62\linewidth}@{}}
+        \textbf{Student Name:} & Abhinav Dey \\
+        \textbf{Intern ID:} & IDEAS TIH/INTERN/2026/2323 \\
+        \textbf{Course / Institute:} & Computer Science and Engineering,\\
+                                     & Guru Nanak Institute of Technology, Kolkata \\
+        \textbf{Project Guide / Mentor:} & Dr.\ Sujoy Kumar Biswas \\
+                                         & Mr.\ Ritam Ghosh \\
+        \textbf{Period of Internship:} & 21\textsuperscript{st} September 2026 -- 30\textsuperscript{th} November 2026 \\
+        \textbf{GitHub Repositories:} & \url{https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier}\\
+                                      & \url{https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR} \\
+      \end{tabular}
+    \end{tcolorbox}
+
+    \vfill
+    {\normalsize\textcolor{SlateMuted}{Report submitted to:}}\\[6pt]
+    {\large\bfseries\textcolor{CobaltDeep}{IDEAS -- Institute of Data Engineering, Analytics and Science Foundation\\[2pt]Indian Statistical Institute, Kolkata}}
+  \end{tcolorbox}
+\end{titlepage}
+
+% ==============================================================================
+% TABLE OF CONTENTS
+% ==============================================================================
+\pagenumbering{arabic}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% 1. ABSTRACT
+% ==============================================================================
+\section{Abstract}
+
+\begin{abstractbox}
+  Digitizing historical Indian newspapers requires accurate separation of editorial content from commercial advertisements prior to Optical Character Recognition (OCR). In practice, degraded archival broadsheets, characterized by faded ink, bleed-through, broken borders, and dense multi-column layouts, increase OCR latency and error rates while causing generic layout detectors to output thousands of advertisement regions alongside news articles. During our 100-page Bengali annotation pass on the 1946 \textit{Jugantar} archive (IndicDLP), \textbf{2,508 out of 8,258} automatically detected regions (\textbf{30.4\%}) were advertisements that had to be manually pruned in Label Studio before yielding \textbf{5,750} clean editorial boxes (\textbf{5,707} Bengali transcriptions, \textbf{99.25\%} coverage), establishing a clear need for automated pre-OCR ad filtering.
+
+  To address this, we present an end-to-end advertisement detection benchmark built over 800 \textit{Jugantar} (1946) broadsheet scans. To eliminate false alarms on bordered editorial bulletins and narrow single-column stories that previously degraded full-page inference, we mined hard negatives across 700 unseen scans to construct a stratified \textbf{68,043-crop} corpus (\texttt{Hardened\_Ad\_Dataset}). Variable aspect-ratio regions are standardized using bicubic $224 \times 224$ letterbox padding to prevent distortion of Bengali character strokes. Tuning all hyperparameters and thresholds strictly on the evaluation split, \textbf{ResNet-18} achieves \textbf{85.01\% accuracy}, \textbf{0.8395 F1-score}, and \textbf{0.9334 ROC-AUC} on the held-out test split, cutting editorial false positives by \textbf{27.1\%} compared to a Modified LeNet-5 baseline (82.41\% accuracy, 0.8203 F1). Combined with structural layout gating (masthead shielding, editorial tag exclusion, and caption pairing) across 30 real-world broadsheets, the pipeline isolates \textbf{367} advertisements while protecting \textbf{2,247} news regions at $\approx 4.85\text{ s/page}$.\\[6pt]
+  \textbf{\textcolor{CobaltDeep}{Keywords:}} Historical Document Analysis; Advertisement Detection; Document Layout Analysis; Bengali OCR; Hard Negative Mining; ResNet-18; LeNet-5; Broadsheet Digitization.
+\end{abstractbox}
+
+% ==============================================================================
+% 2. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+
+\subsection{Background and Relevance}
+When digitizing historical Indian newspapers, specifically our 1946 \textit{Jugantar} Bengali archive under IndicDLP~\cite{indicdlp}, the primary bottleneck is not solely reading characters, but separating editorial articles from commercial advertisements before OCR runs. As shown in Figure~\ref{fig:intro}, degraded 1946 scans contain faded ink, paper bleed-through, and tight multi-column typography where advertisements sit immediately beside news columns. Running vision-language or local OCR across thousands of unwanted advertisement cutouts wastes GPU compute, burns free-tier Gemini API rate limits, and slows human verification.
+
+During our 100-page editorial annotation pass on the assigned January 1946 set, running the IndicDLP YOLOv10x layout detector (\texttt{md2\_PT\_indicdlp\_FT.pt}) produced \textbf{8,258} raw bounding boxes. Out of these, \textbf{2,508 boxes (30.4\%)} were advertisements requiring manual inspection and deletion in Label Studio~\cite{labelstudio} before reaching \textbf{5,750} clean editorial boxes and \textbf{5,707} Bengali OCR transcriptions.
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.98\linewidth]{figures/fig_intro_scan_challenges.png}
+  \end{figureframe}
+  \caption{(a) Degraded 1946 \textit{Jugantar} scan showing faded ink and tight columns; (b) mixed commercial ads (green) and editorial regions (blue/amber); (c) pre-OCR ad burden across 100 annotated pages (30.4\% ad boxes pruned manually).}
+  \label{fig:intro}
+\end{figure}
+
+\subsection{Data Sources and Purpose}
+Scans come from 800 broadsheets of the 1946 \textit{Jugantar} archive ($1714 \times 2420$ px, National Digital Library of India~\cite{ndli}), divided into eight 100-page sets (\texttt{dataset/interns.xlsx}). The first 100-page set (January 1946 issues) served for editorial annotation, Bengali OCR, and held-out full-page testing, while the remaining 700 unseen broadsheets supplied training, evaluation, and test crops for automated advertisement detection.
+
+At first glance, separating ads from non-ads looked straightforward: training LeNet-5 and ResNet-18 on an initial 8,236-crop collection (\texttt{Ad\_Dataset}) yielded roughly 98\% accuracy. Yet on full broadsheet scans, naive classifiers broke down: framed news bulletins were flagged as display ads, and tall single-column stories squashed sideways resembled text classifieds. The purpose of this work is to solve that full-page generalization gap cleanly while delivering both a reproducible ad-detection benchmark and a verified 100-page Bengali OCR corpus.
+
+% ==============================================================================
+% 3. PROBLEM STATEMENT AND PROJECT OBJECTIVES
+% ==============================================================================
+\section{Problem Statement and Project Objectives}
+
+\subsection{Problem Statement}
+While general layout models such as YOLOv10x locate broadsheet regions reliably, they do not separate commercial advertisements from editorial text, leaving 30.4\% unwanted ad regions mixed into our raw detections. Meanwhile, standard crop-level CNNs fail on full newspaper scans for three specific visual reasons (illustrated in Figure~\ref{fig:traps}):
+\begin{enumerate}[leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{Bordered editorial traps:} Framed war bulletins, weather briefs, and sports/market notices mimic rectangular display advertisements.
+  \item \textbf{Aspect-ratio distortion:} Directly resizing narrow columns ($H/W \ge 4.5$) or wide headlines ($W/H \gg 1$) to $224 \times 224$ warps Bengali character strokes and tricks CNNs into confusing elongated news blocks with text classifieds.
+  \item \textbf{Missing page context:} Without spatial coordinates or YOLO class priors, cropped CNNs falsely flag front-page mastheads, headlines, and editorial portraits as commercial posters.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.96\linewidth]{figures/fig_problem_traps.png}
+  \end{figureframe}
+  \caption{Visual Computer Vision traps in historical crops: a true cinema ad crop (left) vs.\ Trap~1, a dense framed news bulletin mistaken for an ad (center), and Trap~2, a wide headline warped vertically under naive $224 \times 224$ resizing (right).}
+  \label{fig:traps}
+\end{figure}
+
+\subsection{Project Objectives}
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{Curate a Hard-Negative Corpus:} Mine framed editorial columns and extreme-aspect cutouts across 700 unseen scans alongside verified ads to construct \texttt{Hardened\_Ad\_Dataset} (68,043 crops, stratified 80/10/10 training / evaluation / test split).
+  \item \textbf{Normalize Crops Without Script Distortion:} Enforce symmetric bicubic $224 \times 224$ letterbox padding across training, evaluation, testing, and full-page inference.
+  \item \textbf{Enforce Split Discipline Across CNN Baselines:} Train Modified LeNet-5~\cite{lenet} and ResNet-18~\cite{resnet} on the training set, tune all hyperparameters, class weights, and confidence thresholds strictly on the evaluation set, and evaluate once on the held-out test set.
+  \item \textbf{Deploy Layout-Aware Pre-OCR Gating:} Pair YOLOv10x~\cite{yolov10} proposals with batched ResNet-18 scoring and structural guardrails across 30 real broadsheets (\texttt{test1}, \texttt{test5}, \texttt{test6}).
+  \item \textbf{Deliver Clean 100-Page Editorial OCR Batches:} Package YOLOv10x boxes into 10 plug-and-play Label Studio JSON batches, prune ad regions, transcribe Bengali text via Gemini Flash / EasyOCR fallback, and verify clean editorial output.
+\end{itemize}
+
+% ==============================================================================
+% 4. METHODOLOGY
+% ==============================================================================
+\section{Methodology}
+
+\subsection{Overall Workflow}
+As illustrated in Figure~\ref{fig:pipeline}, our methodology executes in two connected Computer Vision tracks over the 800-page \textit{Jugantar} archive:
+\begin{enumerate}[leftmargin=1.4em, itemsep=4pt]
+  \item \textbf{Supporting Track, 100-Page Editorial Annotation \& Bengali OCR (Assigned January 1946 Set):} IndicDLP YOLOv10x proposes 8,258 bounding boxes across 100 broadsheets. Pages are split into 10 base64-embedded JSON batches (10 pages/file, 15.27--17.22 MB each) so Label Studio imports scans without timeouts under a 5-class template (\texttt{Headline}, \texttt{Subtitle}, \texttt{BodyText}, \texttt{Caption}, \texttt{Image}). Manual inspection removes 2,508 ad boxes, retaining 5,750 editorial boxes. Regions are transcribed via Gemini Flash with multi-account API key rotation ($\ge 4.1\text{ s}$ pacing) and automatic EasyOCR Bangla fallback~\cite{easyocr} on \texttt{429} quota exhaustion, yielding 5,707 verified transcriptions (99.25\%).
+  \item \textbf{Primary Track, Pre-OCR Ad Detection Benchmark (700 Unseen Scans):} Offline GPU mining (\texttt{mine\_crops.py}) scans 700 unseen pages using YOLOv10x + Otsu typographic/edge checks to harvest $\approx 28,285$ boxed-news hard negatives, $\approx 1,262$ tall single columns, and 30,405 confirmed ads. Merged with our initial 8,236-crop baseline, \texttt{build\_dataset.py} compiles 68,043 crops into 80/10/10 splits (\texttt{seed=42}). Next, \texttt{train\_benchmark.py} trains Modified LeNet-5 and ResNet-18, locking checkpoints by evaluation F1 before testing on held-out crops and full broadsheets (\texttt{evaluate\_scans.py}).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.98\linewidth]{figures/fig_methodology_pipeline.png}
+  \end{figureframe}
+  \caption{Two-stage Computer Vision architecture connecting hard-negative crop mining, $224 \times 224$ normalization, CNN evaluation tuning, and structural page gating with the 100-page Bengali OCR track.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Hard-Negative Dataset and $224 \times 224$ Letterbox Normalization}
+Figure~\ref{fig:dataset} summarizes the composition of \texttt{Hardened\_Ad\_Dataset} (68,043 crops) and its 80/10/10 split. Because newspaper cutouts vary from wide banners to narrow single columns, \texttt{AspectRatioPad} (\texttt{src/ad\_dataset.py}) applies bicubic thumbnail scaling followed by symmetric white padding ($\text{fill}=255$) rather than naive stretching (Figure~\ref{fig:letterbox}).
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.55\linewidth}
+    \begin{figureframe}
+      \includegraphics[width=\linewidth]{figures/fig1_dataset_composition.png}
+    \end{figureframe}
+    \captionof{figure}{\texttt{Hardened\_Ad\_Dataset} breakdown (68,043 crops) and stratified 80/10/10 split (\texttt{seed=42}).}
+    \label{fig:dataset}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}
+    \begin{figureframe}
+      \includegraphics[width=\linewidth]{figures/fig2_letterbox_padding.png}
+    \end{figureframe}
+    \captionof{figure}{Bicubic $224 \times 224$ letterbox normalization preserving Bengali character strokes across varied aspect ratios.}
+    \label{fig:letterbox}
+  \end{minipage}
+\end{figure}
+
+\subsection{Model Architectures and Evaluation-Only Tuning}
+We benchmark two CNNs (\texttt{src/models\_benchmark.py}): (1) \textbf{Modified LeNet-5}, a 3-block Conv-BatchNorm-ReLU-Pool baseline with $7 \times 7$ adaptive pooling and \texttt{Dropout(0.4)} ($\text{lr} = 3\times 10^{-4}$); and (2) \textbf{ResNet-18}, an ImageNet-pretrained backbone with a \texttt{Dropout(0.3)} binary head ($\text{lr} = 1.5\times 10^{-4}$). Both train for 4 epochs (\texttt{batch\_size = 64}, \texttt{AdamW}, \texttt{CosineAnnealingLR}, FP16 mixed precision) using light flip and $\pm 3^\circ$ rotation augmentations strictly on the training set. All hyperparameters, inverse class weights, Epoch 3 checkpoints, and broadsheet thresholds are locked exclusively on the evaluation split before one final run on the held-out test split.
+
+\subsection{Mathematical Formulation}
+\begin{highlightbox}{SkyWash}{CobaltBlue}
+  \textbf{1. Aspect-Ratio-Preserving $224 \times 224$ Letterbox Padding (\texttt{AspectRatioPad}):} Given a region of size $(w, h)$ and target square $S = 224$, the uniform scale factor $s$ preserves $w'/h' = w/h$:
+  \[
+    s = \min\!\left(\frac{S}{w},\, \frac{S}{h}\right), \qquad w' = \mathrm{round}(s w), \qquad h' = \mathrm{round}(s h)
+  \]
+  Symmetric white border padding ($\text{fill}=255$) extends $(w', h') \rightarrow (224, 224)$ prior to ImageNet channel normalization ($\mu = [0.485, 0.456, 0.406]$, $\sigma = [0.229, 0.224, 0.225]$).
+
+  \medskip
+  \textbf{2. Inverse-Frequency Weighted Cross-Entropy:} Computed solely on the training split ($N_{\text{non\_ad}} = 30{,}110$, $N_{\text{ad}} = 24{,}324$):
+  \[
+    w_{\text{ad}} = \frac{N_{\text{non\_ad}}}{N_{\text{ad}}} = \frac{30{,}110}{24{,}324} = 1.2379, \qquad w_{\text{non\_ad}} = 1.0, \qquad \mathcal{L}(z, y) = -w_y \log\!\left(\frac{e^{z_y}}{e^{z_0} + e^{z_1}}\right)
+  \]
+
+  \textbf{3. Typographic Run-Length Entropy:} On Otsu-binarized crops (\texttt{BINARY\_INV + OTSU}), 8-connected components filtered by aspect $0.15 \le w_c/h_c \le 4.0$, relative height $0.015 \le h_c/h \le 0.40$, fill factor $0.12 \le \text{fill} \le 0.88$, and $\text{area}_c > 12$ yield glyph count $N_{\text{char}}$, while horizontal ink run lengths across 40 sampled rows give Shannon entropy $H_{\text{run}} = -\sum_j p_j \log_2 p_j$.
+
+  \medskip
+  \textbf{4. Class-Calibrated Broadsheet Decision Gate:} Let $P = \mathrm{softmax}(z)_1$ denote the ResNet-18 ad score for a candidate box $(bw, bh)$ with YOLO class $\ell$ outside masthead/editorial shields:
+  \[
+    \text{is\_ad} =
+    \begin{cases}
+      (N_{\text{char}} \ge 10) \land (P \ge 0.85), & \ell \in \{\text{figure}, \text{image}\} \\
+      (P \ge 0.88) \land \neg(bw < 300 \land bh > 450) \land (bh \ge 60 \land bw{\cdot}bh \ge 14{,}000), & \ell \in \{\text{paragraph}, \text{bodytext}\} \\
+      (P \ge 0.70) \lor (\ell = \text{advertisement} \land P \ge 0.30), & \text{otherwise}
+    \end{cases}
+  \]
+\end{highlightbox}
+
+\subsection{Software Environment and Dependencies}
+All dataset mining, training, unit tests, and 30-scan evaluations ran on Windows 11 with Python 3.12.10 and CUDA on an NVIDIA GeForce RTX 2050 laptop GPU (\texttt{PyTorch 2.5.1+cu121}), with Label Studio running on WSL 2 Ubuntu (port 8080) for interactive 100-page box cleanup and Bengali OCR verification.
+
+\begin{table}[H]
+  \centering
+  \caption{Verified software environment and core dependencies across both repositories.}
+  \label{tab:deps}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lllX@{}}
+    \toprule
+    \rowcolor{SkyWash}
+    \textbf{Package} & \textbf{Verified Version} & \textbf{Role} & \textbf{Pipeline Component} \\
+    \midrule
+    Python & \texttt{3.12.10} & Runtime & Dataset builder, trainer, scan evaluator, tests \\
+    PyTorch & \texttt{2.5.1+cu121} & Deep Learning & LeNet-5 / ResNet-18 training \& FP16 RTX 2050 inference \\
+    torchvision & \texttt{0.20.1+cu121} & Backbones & ImageNet ResNet-18, \texttt{AspectRatioPad} transforms \\
+    Ultralytics & \texttt{8.4.191} & Layout Model & IndicDLP YOLOv10x (\texttt{md2\_PT\_indicdlp\_FT.pt}) \\
+    OpenCV / Pillow & \texttt{4.11.0} / \texttt{12.0.0} & Vision Ops & Otsu ink stats, connected glyphs, white padding \\
+    scikit-learn / NumPy & $\ge 1.4$ / \texttt{2.4.6} & Metrics & Stratified 80/10/10 split, ROC-AUC, confusion matrix \\
+    google-genai / EasyOCR & $\ge 1.0$ / $\ge 1.7$ & Bengali OCR & Multi-account Gemini Flash + local EasyOCR fallback \\
+    Label Studio & \texttt{1.x} (WSL) & Annotation QA & Manual ad pruning (\texttt{-2,508} boxes) \& OCR verification \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% 5. DATA ANALYSIS, EXPERIMENTS AND RESULTS
+% ==============================================================================
+\section{Data Analysis, Experiments and Results}
+
+\subsection{Experimental Setup}
+We partitioned \texttt{Hardened\_Ad\_Dataset} (68,043 crops: 30,405 \texttt{ad}, 37,638 \texttt{non\_ad}) into:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Training Set (80\%):} 54,434 crops (24,324 \texttt{ad}, 30,110 \texttt{non\_ad}).
+  \item \textbf{Evaluation Set (10\%):} 6,803 crops (3,040 \texttt{ad}, 3,763 \texttt{non\_ad}), used solely for hyperparameter tuning, Epoch 3 F1 checkpoint locking, and threshold selection.
+  \item \textbf{Held-Out Test Set (10\%):} 6,806 crops (3,041 \texttt{ad}, 3,765 \texttt{non\_ad}), scored once after locking all weights and gates.
+\end{itemize}
+
+\subsection{Held-Out Test Benchmark Results}
+On the evaluation set, ResNet-18 reached peak performance at Epoch 3 ($\text{eval\_acc} = 85.93\%$, $\text{eval\_F1} = 0.8505$), outperforming Modified LeNet-5 ($\text{eval\_acc} = 83.18\%$, $\text{eval\_F1} = 0.8290$). Evaluated once on the unseen 6,806-crop test split (Figure~\ref{fig:bench} and Table~\ref{tab:benchmark}), ResNet-18 achieved \textbf{85.01\% accuracy}, \textbf{0.8395 F1-score}, and \textbf{0.9334 ROC-AUC}, cutting editorial false positives from \textbf{888} (LeNet-5) down to \textbf{647} (\textbf{27.1\% reduction}).
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.98\linewidth]{figures/fig3_training_and_benchmark.png}
+  \end{figureframe}
+  \caption{(a) Evaluation-set F1 trajectories locking Epoch 3 checkpoints; (b) Held-out test metrics across 6,806 crops; (c) 27.1\% reduction in editorial false positives using ResNet-18.}
+  \label{fig:bench}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Held-out test split evaluation across 6,806 unseen crops (3,041 ad / 3,765 non-ad).}
+  \label{tab:benchmark}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \rowcolor{SkyWash}
+    \textbf{Metric} & \textbf{Modified LeNet-5} & \textbf{ResNet-18} & \textbf{Improvement} \\
+    \midrule
+    Accuracy & 82.41\% & \textbf{85.01\%} & +2.60\% \\
+    Precision & 75.47\% & \textbf{80.48\%} & +5.01\% \\
+    Recall (Ads) & \textbf{89.84\%} & 87.73\% & -2.11\% \\
+    F1-Score & 0.8203 & \textbf{0.8395} & +0.0192 \\
+    ROC-AUC & 0.9130 & \textbf{0.9334} & +0.0204 \\
+    Editorial False Positives & 888 & \textbf{647} & \textbf{-241 (-27.1\% FP)} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Full-Page Broadsheet Validation}
+Across 30 full-page real-world scans (\texttt{test1}, \texttt{test5}, \texttt{test6}; Table~\ref{tab:realworld} and Figures~\ref{fig:broadsheets}--\ref{fig:bandzoom}), structurally gated ResNet-18 isolated \textbf{367} advertisements while protecting \textbf{2,247} news boxes in \textbf{145.49 s} ($\approx 4.85\text{ s/page}$). Figure~\ref{fig:bandzoom} provides a zoomed-in horizontal band inspection showing commercial bank and Red Cross ads isolated cleanly beside protected news columns.
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.95\linewidth]{figures/fig4_real_world_broadsheets.png}
+  \end{figureframe}
+  \caption{Real-world broadsheet inference on \texttt{test1}: (a) front page (\texttt{page\_001}) shields mastheads and portraits (blue/amber) while isolating bank/Red Cross ads (green); (b) commercial page (\texttt{page\_005}) isolates dense cinema and classified ads cleanly.}
+  \label{fig:broadsheets}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.96\linewidth]{figures/fig_band_zoom.png}
+  \end{figureframe}
+  \caption{Zoomed horizontal band of \textit{Jugantar} (1 Jan 1946, Page 1): unprocessed scan band (a) vs.\ ResNet-18 + structural gating (b), separating bank/Red Cross ads (green) from adjacent news text (blue).}
+  \label{fig:bandzoom}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Full-page structurally gated inference across 30 broadsheets (10 pages per batch, RTX 2050).}
+  \label{tab:realworld}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \rowcolor{SkyWash}
+    \textbf{Held-Out Batch (10 Pages Each)} & \textbf{Verified Ads (Green)} & \textbf{Protected Editorial (Blue/Amber)} & \textbf{Total / Avg Runtime} \\
+    \midrule
+    \texttt{test1} (\texttt{1946-01-01}--\texttt{01-04}) & 136 & 739 & 47.80 s (\textbf{4.78 s/pg}) \\
+    \texttt{test5} (\texttt{1946-01-03}--\texttt{01-11}) & 113 & 764 & 46.00 s (\textbf{4.60 s/pg}) \\
+    \texttt{test6} (January 1946 subset) & 118 & 744 & 51.69 s (\textbf{5.17 s/pg}) \\
+    \midrule
+    \textbf{Total / Mean (30 Scans)} & \textbf{367 Ads} & \textbf{2,247 News Regions} & \textbf{145.49 s ($\approx$4.85 s/pg)} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Supporting 100-Page Editorial OCR Corpus}
+On our assigned 100-page January 1946 set (Figure~\ref{fig:ocr} and Table~\ref{tab:ocr}), manual verification deleted \textbf{2,508} ad boxes out of 8,258 raw YOLOv10x detections, leaving \textbf{5,750} clean editorial boxes (\texttt{BodyText: 3,974}, \texttt{Headline: 896}, \texttt{Subtitle: 735}, \texttt{Image: 84}, \texttt{Caption: 61}) and \textbf{5,707} verified Bengali OCR transcriptions (\textbf{99.25\%}).
+
+\begin{figure}[H]
+  \centering
+  \begin{figureframe}
+    \includegraphics[width=0.94\linewidth]{figures/fig5_100page_annotation_ocr.png}
+  \end{figureframe}
+  \caption{Supporting 100-page editorial corpus: (a) pruning 2,508 ad boxes out of 8,258 YOLO detections yields 5,750 boxes and 5,707 Bengali transcriptions (99.25\%); (b) final 5-class editorial label breakdown.}
+  \label{fig:ocr}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Supporting 100-page editorial corpus (assigned January 1946 set, 10 base64 JSON files totaling 164.74 MB).}
+  \label{tab:ocr}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \rowcolor{MintWash}
+    \textbf{Pipeline Stage} & \textbf{Pages} & \textbf{Bounding Boxes} & \textbf{OCR Transcriptions} & \textbf{Outcome / Notes} \\
+    \midrule
+    Stage 1 (Raw YOLOv10x + Gemini/EasyOCR) & 100 & 8,258 & 8,206 & 99.4\% raw pre-cleanup \\
+    Stage 2 (Manual Label Studio Ad Pruning) & 100 & \textbf{5,750} & \textbf{5,707} & \textbf{2,508 ads removed; 99.25\% OCR} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==============================================================================
+% 6. DISCUSSION AND LIMITATIONS
+% ==============================================================================
+\section{Discussion and Limitations}
+\begin{highlightbox}{AmberWash}{WarmAmber}
+  \textbf{Key Analytical Takeaways \& Observed Gaps:}
+  \begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Why 85.01\% beats an ``easy'' 98\% benchmark:} Simple crop splits omit framed news boxes, letting shallow CNNs memorize border lines. Loading our held-out test split with 29.5k+ deceptive boxed bulletins and extreme-aspect columns forces genuine typographic discrimination, where ResNet-18 eliminates 27.1\% of LeNet-5's false alarms.
+    \item \textbf{Effectiveness \& edge cases of broadsheet gating:} Structural guards protect portrait-caption pairs and dropped false alarms on dense inner sheets (e.g. \texttt{page\_008} dropped from 14 FPs to 1). Three honest corner cases remain: roughly one paragraph per news page still crosses $P \ge 0.88$, corner ear-panel ads on front pages inside $y_1 < 0.18H$ get suppressed by the masthead guard, and 2--3 low-contrast cinema ads per packed \texttt{page\_005} spread are missed when YOLOv10x tags them as generic \texttt{paragraph}/\texttt{figure}.
+  \end{itemize}
+\end{highlightbox}
+
+% ==============================================================================
+% 7. CONCLUSION AND FUTURE WORK
+% ==============================================================================
+\section{Conclusion and Future Work}
+We delivered a reproducible pre-OCR advertisement detection benchmark for degraded 1946 Bengali broadsheets (\texttt{Hardened\_Ad\_Dataset}: 68,043 crops across strict 80/10/10 training, evaluation, and test splits), pairing distortion-free $224 \times 224$ padding and evaluation-tuned ResNet-18 (85.01\% test accuracy, 0.9334 ROC-AUC, $-27.1\%$ editorial false alarms over LeNet-5) with structural broadsheet gating across 30 scans (367 ads isolated, 2,247 news blocks safe at $\approx 4.85\text{ s/page}$), alongside a clean 100-page editorial Bengali corpus (5,750 boxes, 5,707 transcriptions).
+
+Future work directions include:
+\begin{enumerate}[leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{Expanded Crop Corpus \& Deeper Architectures:} Collect additional historical issues to gather substantially more ad and hard-negative non-ad crops and train deeper modern vision architectures for stronger generalization on low-contrast classifieds and ear-panel ads.
+  \item \textbf{3D Graph-Based Virtual Unwrapping (En-Gedi / Vesuvius Formulation):} While archival scans carry page numbers, making folded, curved, or damaged broadsheets truly indexable, searchable, and browsable requires geometric flattening prior to layout parsing and OCR. Inspired by Seales et al.'s virtual unwrapping of the En-Gedi scroll~\cite{seales2016} and the Vesuvius problem, we plan to model each scanned newspaper sheet as a mathematical surface graph $G = (V, E)$ in 3D space, representing surface points as vertices and fold/column constraints as edges, to virtually unwrap warped pages and align multi-page archives.
+\end{enumerate}
+
+% ==============================================================================
+% 8. ARTIFACTS, ACKNOWLEDGEMENTS AND REFERENCES
+% ==============================================================================
+\section{Artifacts, Acknowledgements and References}
+
+\subsection{Artifacts and Demonstrations}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Repositories:} \url{https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier} (primary Ad Classifier benchmark, checkpoints, tests) and \url{https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR} (10 plug-and-play JSON batches, Label Studio XML, Gemini/EasyOCR pipeline).
+  \item \textbf{Demo / Slides:} Interactive 15-Slide Web Presentation (\url{https://editing-karne-wala.github.io/IndicDLP-Ad-Classifier/}) and pre-rendered evaluation notebooks (\texttt{notebooks/hardened\_ad\_classifier\_benchmark.ipynb}, \texttt{notebooks/annotation\_ocr\_overview.ipynb}).
+  \item \textbf{Appendix Materials:} Technical reproduction guides (\texttt{REPORT.md}), Label Studio 5-class XML schema (\texttt{configs/label\_studio\_ocr\_config.xml}), and bundled scan allocation sheet (\texttt{dataset/interns.xlsx}) inside both repositories.
+\end{itemize}
+
+\subsection{Acknowledgements}
+I thank Dr.\ Sujoy Kumar Biswas for his mentorship and supervision throughout the internship, and Mr.\ Ritam Ghosh for archive coordination, sharing the scan distribution sheet (\texttt{interns.xlsx}), technical feedback, and support. I am also grateful to IDEAS-TIH, Indian Statistical Institute, Kolkata for hosting the project, to AI4Bharat and the IndicDLP authors for releasing the dataset and pretrained layout checkpoints, to the National Digital Library of India (NDLI) for the 1946 \textit{Jugantar} newspaper scans, and to my fellow interns for collaborative annotation discussions.
+
+\begin{thebibliography}{9}
+  \small
+  \bibitem{indicdlp} O.\ Nath, S.\ Kukkala, M.\ Khapra, and R.\ K.\ Sarvadevabhatla, ``IndicDLP: A Foundational Dataset for Multi-Lingual and Multi-Domain Document Layout Parsing,'' \textit{arXiv:2512.20236}, 2025. Weights: \url{https://zenodo.org/records/15881917}.
+  \bibitem{resnet} K.\ He, X.\ Zhang, S.\ Ren, and J.\ Sun, ``Deep Residual Learning for Image Recognition,'' in \textit{Proc.\ IEEE CVPR}, 2016, pp.\ 770--778.
+  \bibitem{lenet} Y.\ LeCun, L.\ Bottou, Y.\ Bengio, and P.\ Haffner, ``Gradient-Based Learning Applied to Document Recognition,'' \textit{Proc.\ IEEE}, vol.\ 86, no.\ 11, pp.\ 2278--2324, 1998.
+  \bibitem{yolov10} A.\ Wang, H.\ Chen, L.\ Liu et al. ``YOLOv10: Real-Time End-to-End Object Detection,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+  \bibitem{labelstudio} HumanSignal, ``Label Studio Open Source Data Labeling Platform,'' \url{https://labelstud.io}.
+  \bibitem{gemini} Google, ``Gemini API: Image Understanding Documentation,'' \url{https://ai.google.dev/gemini-api/docs/image-understanding}.
+  \bibitem{easyocr} JaidedAI, ``EasyOCR: Ready-to-use OCR with 80+ supported languages,'' \url{https://github.com/JaidedAI/EasyOCR}.
+  \bibitem{ndli} National Digital Library of India (NDLI), Historical Newspaper Archives (\textit{Jugantar}, 1946), \url{https://www.ndl.iitkgp.ac.in/ndl_nw}.
+  \bibitem{seales2016} W.\ B.\ Seales, C.\ S.\ Parker, M.\ Segal, E.\ Tov, P.\ Shor, and Y.\ Porath, ``From damage to discovery via virtual unwrapping: Reading the scroll from En-Gedi,'' \textit{Science Advances}, vol.\ 2, no.\ 9, e1601247, 2016.
+\end{thebibliography}
+
+\end{document}
