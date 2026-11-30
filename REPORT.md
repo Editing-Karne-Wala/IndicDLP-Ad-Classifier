@@ -39,7 +39,7 @@ Full split counts are recorded in [dataset/dataset_manifest.json](dataset/datase
 
 ### Source of the 800-Scan Newspaper Archive (`interns.xlsx`)
 
-The raw 1946 Jugantar broadsheet scans behind all ad and non-ad crops came from the Google Sheets distribution list forwarded on Discord by Dr. Ritam Ghosh. A downloadable copy of that original sheet is stored directly in this repository at **[dataset/interns.xlsx](dataset/interns.xlsx)**:
+The raw 1946 Jugantar broadsheet scans behind all ad and non-ad crops came from the Google Sheets distribution list forwarded on Discord by Mr. Ritam Ghosh. A downloadable copy of that original sheet is stored directly in this repository at **[dataset/interns.xlsx](dataset/interns.xlsx)**:
 
 | Batch Archive | Date Span (Excel Serial) | Original Google Drive Link (from `dataset/interns.xlsx`) |
 | :--- | :---: | :--- |
@@ -215,4 +215,4 @@ python src/evaluate_scans.py --input-dir "C:\Users\shiny\Downloads\Newspaper_Sca
 - IndicDLP (AI4Bharat / IDEAS-TIH ISI Kolkata, 2025): https://indicdlp.github.io/ and https://huggingface.co/datasets/ai4bharat/indicdlp
 - DocLayout-YOLO (OpenDataLab, 2024): https://github.com/opendatalab/DocLayout-YOLO
 - Weighted Boxes Fusion (Solovyev et al., 2021): https://github.com/ZFTurbo/Weighted-Boxes-Fusion
-- Primary archive & batch allocation sheet: **[dataset/interns.xlsx](dataset/interns.xlsx)** (Jugantar 1946 broadsheet scans, forwarded by Dr. Ritam Ghosh via Discord)
+- Primary archive & batch allocation sheet: **[dataset/interns.xlsx](dataset/interns.xlsx)** (Jugantar 1946 broadsheet scans, forwarded by Mr. Ritam Ghosh via Discord)
