@@ -75,7 +75,6 @@
     activeSlide.querySelectorAll('[data-count]').forEach(countUp);
     animateBars(activeSlide);
     updateOverviewActive();
-    updateDrawerContent();
     if (activeSlide.id === 's9') initInspector();
     if (activeSlide.id === 's14') initOcrStudio();
   }
@@ -105,21 +104,6 @@
     if (sl.id === 's9') initInspector();
     if (sl.id === 's14') initOcrStudio();
   }
-
-  // Bilingual EN / বাংলা translation toggle
-  function setLang(l) {
-    lang = l;
-    $$('[data-en][data-bn]').forEach(el => {
-      el.innerHTML = el.dataset[lang] || el.dataset.en;
-      if (lang === 'bn') el.classList.add('bn');
-      else el.classList.remove('bn');
-    });
-    const btn = $('#btn-lang');
-    btn.textContent = lang === 'en' ? 'বাংলা / EN' : 'EN / বাংলা';
-    buildOverview();
-    if (slides[cur].id === 's14') renderOcrCard(curOcrIdx, false);
-  }
-  $('#btn-lang').onclick = () => setLang(lang === 'en' ? 'bn' : 'en');
 
   // Interactive Slide 5: Letterbox vs Stretch demo
   window.setCropMode = (mode) => {
@@ -408,8 +392,6 @@
   $('#btn-replay').onclick = replay;
   $('#btn-laser').onclick = toggleLaser;
   $('#btn-ov').onclick = () => { buildOverview(); $('#ov-overlay').classList.toggle('show'); };
-  $('#btn-notes').onclick = () => toggleDrawer('notes');
-  $('#btn-ev').onclick = () => toggleDrawer('evidence');
   $('#btn-fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   $('#ov-close').onclick = () => $('#ov-overlay').classList.remove('show');
 
@@ -422,12 +404,9 @@
     else if (k === 'End') show(slides.length - 1);
     else if (k === 'r' || k === 'R') replay();
     else if (k === 'l' || k === 'L') toggleLaser();
-    else if (k === 'b' || k === 'B') setLang(lang === 'en' ? 'bn' : 'en');
     else if (k === 'o' || k === 'O') { buildOverview(); $('#ov-overlay').classList.toggle('show'); }
-    else if (k === 'n' || k === 'N') toggleDrawer('notes');
-    else if (k === 'v' || k === 'V') toggleDrawer('evidence');
     else if (k === 'f' || k === 'F') $('#btn-fs').click();
-    else if (k === 'Escape') { $('#ov-overlay').classList.remove('show'); if (drawerMode) toggleDrawer(drawerMode); }
+    else if (k === 'Escape') { $('#ov-overlay').classList.remove('show'); }
   });
 
   // Init

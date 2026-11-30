@@ -277,13 +277,15 @@ ul.clean b{color:var(--ink);font-weight:700}
 }
 #toolbar.idle{opacity:.32}
 #toolbar:hover{opacity:1}
-#toolbar button{
+#toolbar button,#toolbar a.dl-btn{
   background:transparent;color:#e2e8f0;border:none;border-radius:999px;padding:6px 11px;
   font:500 13px var(--mono);cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
+  text-decoration:none;display:inline-flex;align-items:center;gap:4px;
 }
-#toolbar button:hover{background:rgba(255,255,255,.16);color:#fff}
+#toolbar button:hover,#toolbar a.dl-btn:hover{background:rgba(255,255,255,.16);color:#fff}
 #toolbar button.on{background:var(--cobalt);color:#fff}
-#toolbar button.lang-btn{background:linear-gradient(90deg,#155eef,#4f46e5);color:#fff;font-weight:600;padding:6px 14px}
+#toolbar a.dl-btn{background:linear-gradient(90deg,#059669,#155eef);color:#fff;font-weight:600;padding:6px 14px}
+#toolbar a.dl-btn:hover{filter:brightness(1.12)}
 #toolbar .sep{width:1px;height:18px;background:rgba(255,255,255,.2)}
 #toolbar .cnt{padding:0 8px;color:#93c5fd;min-width:64px;text-align:center}
 
